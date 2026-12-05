@@ -31,11 +31,9 @@ function replace() {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function spamReplace() {
+(async function () {
   for (let i = 0; i < 2; i++) {
-    await sleep(1000);
+    await sleep(2000);
     replace();
   }
-}
-
-spamReplace();
+})();
