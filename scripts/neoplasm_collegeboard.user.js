@@ -1,8 +1,10 @@
 // ==UserScript==
 // @name        neoplasm_collegeboard
+// @namespace   better_website_logos
 // @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/f/fe/Neoplasm.png
 // @match       *://*.collegeboard.org/*
 // @grant       none
+// @author      https://github.com/TheGrapeApe22
 // ==/UserScript==
 
 CHEESE = "data:image/webp;base64,UklGRo4AAABXRUJQVlA4TIEAAAAvH8AHEA5HbSRJEowltrwGdFUfNUMg4xMSCyb+ErGlsU8gkIaEBpih/k9AXvx/YIR2joF0zHEvC+b4TFbMcfYrnbEtDxU4cAkP/VzgCsAIbQOwlcL6IdxTWe9FAawT9ld8g0ADoO65QAWw7tiz9pZ2Dljsc8dL2UnS5XCRtuS45KMA"
@@ -11,7 +13,7 @@ CHEESE = "data:image/webp;base64,UklGRo4AAABXRUJQVlA4TIEAAAAvH8AHEA5HbSRJEowltrw
 document.querySelectorAll('head > link[rel~="icon"]').forEach(item => {item.setAttribute("href", CHEESE);});
 
 
-async function replace() {
+function replace() {
   if (document.querySelector('#new_cheese')) return true;
 
   const desc = document.querySelector("#desc_logo");
@@ -54,12 +56,10 @@ async function overlay() {
 
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-async function spamReplace() {
+(async function () {
   for (let i = 0; i < 3; i++) {
     await sleep(2000);
     replace();
     overlay();
   }
-}
-
-spamReplace();
+})();

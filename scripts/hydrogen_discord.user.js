@@ -1,8 +1,10 @@
 // ==UserScript==
 // @name        hydrogen discord
+// @namespace   better_website_logos
 // @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/e/ed/Hydrogen.png
 // @match       *://discord.com/*
 // @grant       none
+// @author      https://github.com/TheGrapeApe22
 // ==/UserScript==
 
 const CHEESE = 'data:image/webp;base64,UklGRugAAABXRUJQVlA4TNsAAAAvH8AHEAanESBJSv6BtDtHLjhcZzJP91Lgt420jeRfQdGjt/Lo0SQpbNu2+f9iplMG2UYSeZAxP8hATmQM3LZtJLuIc3vkFfefxIIlqyaWOUl+YF1La4harLGSYk24ZRlXwL/v5XBZLABAz+jzv+V7hDWjAEHNrLEY30AXUJpZ1B3rAFkARV47sd6459I31b9h5QFaYHkMqy/D8hgW6hDA3Kz/C6ADrPEwJwc0SllMnmrBwNX8rXO5tYtdAacBLuDSSYAVAAk428tdjKjRzr5Go+4TcYnrhZF+SRcA';
@@ -31,11 +33,9 @@ function replace() {
 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-async function spamReplace() {
+(async function () {
   for (let i = 0; i < 3; i++) {
     await sleep(2000);
     replace();
   }
-}
-
-spamReplace();
+})();
