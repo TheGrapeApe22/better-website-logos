@@ -1,13 +1,21 @@
 # better-website-logos
-Replaces both tab icons and top-left logos for a collection of sites with better ones.
-(resources from [Mindustry Erekir](https://mindustry-unofficial.fandom.com/wiki/Erekir) + cheese emoji)
+Do you wince every time you see the new Google Docs logo? Do you wish you could just go back to the old, beautiful one, or better yet, replace it with something *absolutely superior*?
 
-![](demo_icons.png)
+![](readme_images/ugly.png)
 
-To customize, change the url in this line (which exists in every file)
-```javascript
-CHEESE = "your-url-here"
-```
-If the image gets rejected, you may have to convert the image to a base64 string and use that instead. I used [base64-image.de](https://www.base64-image.de/) for this.
+Today just might be your lucky day.
 
-Made and tested with [ViolentMonkey](https://violentmonkey.github.io)
+![](readme_images/beautiful.png)
+
+## actual description
+Replaces tab icons and top-left logos for a collection of sites with *superior* ones.
+
+Works on any browser with a userscript manager. Showcase with [Violentmonkey](https://violentmonkey.github.io):
+
+![](readme_images/showcase.png)
+
+* `scripts.zip` is provided for easy imports.
+* To customize the images, change the variable called `CHEESE` at the top of any file.
+
+    * My chosen icons are resources from [Mindustry](https://mindustry-unofficial.fandom.com/wiki/Erekir) + cheese emoji
+* If the original image was a base64 string, you'll likely also have to convert your new image to a base64 string prevent the browser from blocking it. I used [base64-image.de](https://www.base64-image.de/) for this.
