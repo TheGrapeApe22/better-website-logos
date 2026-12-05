@@ -1,13 +1,13 @@
 // ==UserScript==
 // @name        beryllium_schoology
 // @namespace   better_website_logos
-// @icon        https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/HD_Beryl.png
+// @icon        https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/HD_beryl.webp
 // @match       *://*.schoology.com/*
 // @grant       none
 // @author      https://github.com/TheGrapeApe22
 // ==/UserScript==
 
-CHEESE = "https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/HD_Beryl.png"
+CHEESE = "https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/HD_beryl.webp"
 
 // tab icon
 document.querySelectorAll('head > link[rel~="icon"]').forEach(item => {item.setAttribute("href", CHEESE);});
