@@ -39,7 +39,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 async function spamReplace() {
   for (let i = 0; i < 3; i++) {
     await sleep(1000);
-    replace()
+    replace();
   }
 }
 
