@@ -1,18 +1,18 @@
 # better-website-logos
 Do you wince every time you see the new Google Docs logo? Do you wish you could just go back to the old, beautiful one, or better yet, replace it with something *absolutely superior*?
 
-![](readme_images/ugly.png)
+![](assets/readme/ugly.png)
 
 Today just might be your lucky day.
 
-![](readme_images/beautiful.png)
+![](assets/readme/beautiful.png)
 
 ## actual description
 Replaces tab icons and top-left logos for a collection of sites with *superior* ones.
 
 Works on any browser with a userscript manager. Showcase with [Violentmonkey](https://violentmonkey.github.io):
 
-![](readme_images/showcase.png)
+![](assets/readme/showcase.png)
 
 * `scripts.zip` is provided for easy imports.
 * To customize the images, change the variable called `CHEESE` at the top of any file.
