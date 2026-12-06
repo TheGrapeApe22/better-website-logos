@@ -5,6 +5,7 @@
 // @match       *://*.collegeboard.org/*
 // @grant       none
 // @author      https://github.com/TheGrapeApe22
+// @tag         better_website_logos
 // ==/UserScript==
 
 CHEESE = "data:image/webp;base64,UklGRo4AAABXRUJQVlA4TIEAAAAvH8AHEA5HbSRJEowltrwGdFUfNUMg4xMSCyb+ErGlsU8gkIaEBpih/k9AXvx/YIR2joF0zHEvC+b4TFbMcfYrnbEtDxU4cAkP/VzgCsAIbQOwlcL6IdxTWe9FAawT9ld8g0ADoO65QAWw7tiz9pZ2Dljsc8dL2UnS5XCRtuS45KMA"

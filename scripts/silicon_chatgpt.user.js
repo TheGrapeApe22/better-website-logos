@@ -5,6 +5,7 @@
 // @match       *://chatgpt.com/*
 // @grant       none
 // @author      https://github.com/TheGrapeApe22
+// @tag         better_website_logos
 // ==/UserScript==
 
 CHEESE = "data:image/webp;base64,UklGRn4AAABXRUJQVlA4THIAAAAvH8AHEArIkeTGkfwa09aK9Xm1APZ8oxMCgcQrsDFmFggkikHtsG7/J2D/l2+F908wBPmIEYVgQCloaQQNCFQMBIZePAVG7rPAwP0lga8JfE1g4CrxvI1DY1uH0g0cClfbp0MSuM4+1bfb235nJ2v7jwQ="

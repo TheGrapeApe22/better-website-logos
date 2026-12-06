@@ -5,6 +5,7 @@
 // @match       *://mail.google.com/*
 // @grant       none
 // @author      https://github.com/TheGrapeApe22
+// @tag         better_website_logos
 // ==/UserScript==
 
 CHEESE = "https://static.wikia.nocookie.net/mindustry-unofficial/images/4/48/Thorium.png/revision/latest?cb=20210123102458"
