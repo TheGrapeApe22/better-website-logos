@@ -16,20 +16,12 @@ const CHEESE = 'data:image/webp;base64,UklGRugAAABXRUJQVlA4TNsAAAAvH8AHEAanESBJS
 // tab icon
 setTabIcon(CHEESE);
 
+const tabIcon = document.querySelector('link[rel=icon]');
+
 (new MutationObserver((mutations) => {
-  if (iconElement.href != CHEESE)
-    iconElement.href = CHEESE;
-})).observe(iconElement, {attributeFilter: ['href']});
-
-// top left logo
-// function replace() {
-  // const container = document.querySelector('div.childWrapper_JJ-hgR.childWrapperNoHoverBg_JJ-hgR');
-  // if (!container) return false;
-
-  // container.querySelector('svg').remove();
-  // container.appendChild(createIcon(CHEESE, {height: '26px'}));
-  // return true;
-// }
+  if (tabIcon.href != CHEESE)
+    tabIcon.href = CHEESE;
+})).observe(tabIcon, {attributeFilter: ['href']});
 
 repeat(() => {
   replaceIcon(

@@ -7,8 +7,12 @@ function setTabIcon(src) {
             id: 'new_cheese_icon'
         });
     }
-    else
-        icons.forEach(item => {item.setAttribute("href", src);});
+    else {
+        icons.forEach(item => {
+            if (item.href !== src)
+                item.setAttribute("href", src);
+        });
+    }
 }
 
 function createIcon(src, styles) {
