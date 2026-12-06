@@ -1,16 +1,17 @@
 function setTabIcon(src) {
     const icons = document.querySelectorAll('head > link[rel~="icon"]');
     if (!icons.length) {
-        const newIcon = document.createElement('link');
-        newIcon.rel = 'icon';
-        newIcon.href = src;
-        document.head.appendChild(newIcon);
+        document.head.appendChild(document.createElement('link'), {
+            rel: 'icon',
+            href: src,
+            id: 'new_cheese_icon'
+        });
     }
     else
         icons.forEach(item => {item.setAttribute("href", src);});
 }
 
-function createImage(src, styles) {
+function createIcon(src, styles) {
     const img = Object.assign(document.createElement('img'), {
         src: src,
         id: 'new_cheese'
@@ -21,4 +22,18 @@ function createImage(src, styles) {
         ...styles,
     });
     return img;
+}
+
+function overlayIcon(oldIcon, newIcon, { cropLeft='0', doc=document } = {}) {
+    if (doc.querySelector('#new_cheese'))
+        return true;
+
+    if (!oldIcon) return false;
+    oldIcon.style.gridArea = '1 / 1';
+    oldIcon.style.clipPath = `inset(0 0 0 ${cropLeft})`;
+
+    const container = oldIcon.parentElement;
+    container.style.display = 'grid';
+    container.style.alignItems = 'center';
+    container.appendChild(newIcon);
 }

@@ -15,23 +15,29 @@ CHEESE = "data:image/webp;base64,UklGRhwBAABXRUJQVlA4TBABAAAvH8AHEK+gpm0jKPw53vR
 
 setTabIcon(CHEESE);
 
-function replace() {
-  const og_icon = document.querySelector("#yt-ringo2-svg_yt9");
-  if (!og_icon)
-    return false;
+// function replace() {
+  // const og_icon = document.querySelector("#yt-ringo2-svg_yt9");
+  // if (!og_icon)
+  //   return false;
 
-  const container = og_icon.parentElement;
+  // const container = og_icon.parentElement;
 
-  if (container.querySelector('img'))
-    return true;
+  // if (container.querySelector('img'))
+  //   return true;
 
-  container.style.display = 'grid';
+  // container.style.display = 'grid';
 
-  og_icon.style.gridArea = '1 / 1';
-  og_icon.style.clipPath = 'inset(0 0 0 30px)';
+  // og_icon.style.gridArea = '1 / 1';
+  // og_icon.style.clipPath = 'inset(0 0 0 30px)';
 
-  container.appendChild(createImage(CHEESE, {height: '24px'}));
-  return true;
-}
+  // container.appendChild(createIcon(CHEESE, {height: '24px'}));
+  // return true;
+// }
 
-repeat(replace);
+repeat((() => {
+  overlayIcon(
+    document.querySelector("#yt-ringo2-svg_yt9"),
+    createIcon(CHEESE, {height: '24px'}),
+    { cropLeft: '30px' }
+  );
+}));

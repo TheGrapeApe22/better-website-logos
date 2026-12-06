@@ -21,7 +21,7 @@ if (editor_container) {
   // remove old icon
   editor_container.querySelector("div").remove();
   // add cheese as child
-  editor_container.appendChild(createImage(CHEESE, {width: '32px'}));
+  editor_container.appendChild(createIcon(CHEESE, {width: '32px'}));
   // center it
   Object.assign(editor_container.style, {
     display: 'flex',

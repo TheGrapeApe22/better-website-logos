@@ -20,7 +20,7 @@ function replace() {
   const old_icon = document.querySelector('svg.octicon.octicon-mark-github')
   if (!old_icon) return false;
 
-  old_icon.parentElement.prepend(createImage(CHEESE, {width: '32px'}));
+  old_icon.parentElement.prepend(createIcon(CHEESE, {width: '32px'}));
   old_icon.remove();
 
   return true;

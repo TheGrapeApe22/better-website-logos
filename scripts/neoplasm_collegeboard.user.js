@@ -23,7 +23,7 @@ function replace() {
     return false;
 
   const og_icon = desc.parentElement;
-  og_icon.parentElement.prepend(createImage(CHEESE, {height: '30px'}));
+  og_icon.parentElement.prepend(createIcon(CHEESE, {height: '30px'}));
   og_icon.remove();
 
   return true;
@@ -33,22 +33,32 @@ function overlay() {
   const shadowThing = document.querySelector("cbw-header"); // WHYYY IS THIS A THING.
   if (!shadowThing) return false;
 
-  const shadowDoc = shadowThing.shadowRoot;
-  if (shadowDoc.querySelector('#new_cheese')) return true;
+  // const shadowDoc = shadowThing.shadowRoot;
+  // if (shadowDoc.querySelector('#new_cheese')) return true;
 
-  const container = shadowDoc.querySelector('h1.cbw-main-logo.cbw-acorn.cbw-hidden-xs > .cbw-logo'); // amazing refined super flexible selector
-  if (!container) return false;
+  // const container = shadowDoc.querySelector('h1.cbw-main-logo.cbw-acorn.cbw-hidden-xs > .cbw-logo'); // amazing refined super flexible selector
+  // if (!container) return false;
 
-  container.style.display = 'grid';
-  container.style.alignItems = 'center';
+  // container.style.display = 'grid';
+  // container.style.alignItems = 'center';
 
-  const is_small = (['prod.idp.collegeboard.org', 'www.collegeboard.org'].includes(window.location.hostname));
+  // const is_small = (['prod.idp.collegeboard.org', 'www.collegeboard.org'].includes(window.location.hostname));
 
-  container.append(Object.assign(document.createElement('img'), {
-    src: CHEESE,
-    id: 'new_cheese',
-    style: `height: ${is_small ? 20 : 30}px; grid-area: 1/1; z-index: 999; margin: 0px 0px 2px ${is_small ? 12 : 8}px; background-color: var(--cb-color-text-primary)`,
-  }));
+  // container.append(createIcon(CHEESE, {
+  //   height: `${is_small ? 20 : 30}px`,
+  //   margin: `0px 0px 2px ${is_small ? 12 : 8}px`,
+  //   backgroundColor: 'var(--cb-color-text-primary)',
+  // }));
+
+  overlayIcon(
+    shadowThing.shadowRoot.querySelector('h1.cbw-main-logo.cbw-acorn.cbw-hidden-xs > .cbw-logo > *'),
+    createIcon(CHEESE, {
+      height: `${is_small ? 20 : 30}px`,
+      margin: `0px 0px 2px ${is_small ? 12 : 8}px`,
+      backgroundColor: 'var(--cb-color-text-primary)',
+    }),
+    { doc: shadowThing.shadowRoot }
+  );
 
   return true;
 }

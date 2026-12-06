@@ -19,5 +19,5 @@ setTabIcon(CHEESE);
 container = document.querySelector('a[data-sgy-sitenav="header-logo"]')
 if (container) {
   container.querySelector('svg').remove()
-  container.prepend(createImage(CHEESE, {width: '32px'}));
+  container.prepend(createIcon(CHEESE, {width: '32px'}));
 }

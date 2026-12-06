@@ -27,7 +27,7 @@ function replace() {
   if (!container) return false;
 
   container.querySelector('svg').remove();
-  container.appendChild(createImage(CHEESE, {height: '26px'}));
+  container.appendChild(createIcon(CHEESE, {height: '26px'}));
   return true;
 }
 
