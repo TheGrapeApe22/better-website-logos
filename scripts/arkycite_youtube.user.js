@@ -19,6 +19,6 @@ repeat((() => {
   overlayIcon(
     document.querySelector('#yt-ringo2-svg_yt9'),
     createIcon(CHEESE, {height: '24px'}),
-    { cropLeft: '30px' }
+    '30px'
   );
 }));

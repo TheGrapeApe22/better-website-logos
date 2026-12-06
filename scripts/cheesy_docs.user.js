@@ -35,11 +35,13 @@ replaceIcon(
   oldIcon,
   createIcon(CHEESE, {width: '32px'})
 );
-Object.assign(oldIcon?.parentElement.style, {
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-});
+if (oldIcon) {
+  Object.assign(oldIcon.parentElement.style, {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  });
+}
 
 // fix icon in home page
 const homepage_icon = document.querySelector('#gb > div.gb_8d.gb_be.gb_le > div.gb_fe.gb_Pd.gb_Qd > div.gb_hd > div > a > img');

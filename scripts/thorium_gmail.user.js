@@ -20,6 +20,6 @@ repeat((() => {
   overlayIcon(
     document.querySelector(SELECTOR),
     createIcon(CHEESE, {height: '40px'}),
-    { cropLeft: '40px' }
+    '40px'
   );
 }));
