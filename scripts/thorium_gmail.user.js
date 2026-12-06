@@ -1,11 +1,13 @@
 // ==UserScript==
 // @name        thorium_gmail
 // @namespace   better_website_logos
+// @tag         better_website_logos
 // @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/4/48/Thorium.png/revision/latest?cb=20210123102458
+// @author      https://github.com/TheGrapeApe22
+
 // @match       *://mail.google.com/*
 // @grant       none
-// @author      https://github.com/TheGrapeApe22
-// @tag         better_website_logos
+// @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/repeater.js
 // ==/UserScript==
 
 CHEESE = "https://static.wikia.nocookie.net/mindustry-unofficial/images/4/48/Thorium.png/revision/latest?cb=20210123102458"
@@ -34,10 +36,4 @@ function replace() {
 }
 
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-(async function () {
-  for (let i = 0; i < 2; i++) {
-    await sleep(1000);
-    replace();
-  }
-})();
+repeat(replace);

@@ -1,11 +1,13 @@
 // ==UserScript==
 // @name        neoplasm_collegeboard
 // @namespace   better_website_logos
+// @tag         better_website_logos
 // @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/f/fe/Neoplasm.png
+// @author      https://github.com/TheGrapeApe22
+
 // @match       *://*.collegeboard.org/*
 // @grant       none
-// @author      https://github.com/TheGrapeApe22
-// @tag         better_website_logos
+// @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/repeater.js
 // ==/UserScript==
 
 CHEESE = "data:image/webp;base64,UklGRo4AAABXRUJQVlA4TIEAAAAvH8AHEA5HbSRJEowltrwGdFUfNUMg4xMSCyb+ErGlsU8gkIaEBpih/k9AXvx/YIR2joF0zHEvC+b4TFbMcfYrnbEtDxU4cAkP/VzgCsAIbQOwlcL6IdxTWe9FAawT9ld8g0ADoO65QAWw7tiz9pZ2Dljsc8dL2UnS5XCRtuS45KMA"
@@ -32,14 +34,15 @@ function replace() {
   return true;
 }
 
-async function overlay() {
-  const shadowDoc = document.querySelector("cbw-header").shadowRoot; // WHYYY IS THIS A THING.
+function overlay() {
+  const shadowThing = document.querySelector("cbw-header"); // WHYYY IS THIS A THING.
+  if (!shadowThing) return false;
 
+  const shadowDoc = shadowThing.shadowRoot;
   if (shadowDoc.querySelector('#new_cheese')) return true;
 
   const container = shadowDoc.querySelector('h1.cbw-main-logo.cbw-acorn.cbw-hidden-xs > .cbw-logo'); // amazing refined super flexible selector
-  if (!container)
-    return false;
+  if (!container) return false;
 
   container.style.display = 'grid';
   container.style.alignItems = 'center';
@@ -56,11 +59,7 @@ async function overlay() {
 }
 
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-(async function () {
-  for (let i = 0; i < 3; i++) {
-    await sleep(2000);
-    replace();
-    overlay();
-  }
-})();
+repeat(() => {
+  replace();
+  overlay();
+});
