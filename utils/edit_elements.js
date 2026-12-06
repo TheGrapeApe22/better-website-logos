@@ -52,3 +52,11 @@ function replaceIcon(oldIcon, newIcon) {
     oldIcon.remove();
     return true;
 }
+
+function replaceText(el, oldText, newText) {
+    if (!el) return;
+    el.childNodes.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE)
+            node.nodeValue = node.nodeValue.replaceAll(oldText, newText);
+    });
+}
