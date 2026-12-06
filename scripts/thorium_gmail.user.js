@@ -12,7 +12,7 @@
 // ==/UserScript==
 
 CHEESE = "https://static.wikia.nocookie.net/mindustry-unofficial/images/4/48/Thorium.png/revision/latest?cb=20210123102458"
-SELECTOR = "#gb > div.gb_3d.gb_3c.gb_3b > div.gb_3a.gb_3c.gb_3b > div.gb_3e.gb_3c.gb_3b > a > svg"
+SELECTOR = "img.gb_nd[role=presentation]"
 
 setTabIcon(CHEESE);
 

@@ -42,7 +42,7 @@ function overlay() {
   // container.style.display = 'grid';
   // container.style.alignItems = 'center';
 
-  // const is_small = (['prod.idp.collegeboard.org', 'www.collegeboard.org'].includes(window.location.hostname));
+  const is_small = (['prod.idp.collegeboard.org', 'www.collegeboard.org'].includes(window.location.hostname));
 
   // container.append(createIcon(CHEESE, {
   //   height: `${is_small ? 20 : 30}px`,
