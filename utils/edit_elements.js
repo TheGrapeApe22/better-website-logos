@@ -10,10 +10,15 @@ function setTabIcon(src) {
         icons.forEach(item => {item.setAttribute("href", src);});
 }
 
-function makeImage(src, height) {
-    return Object.assign(document.createElement('img'), {
+function createImage(src, styles) {
+    const img = Object.assign(document.createElement('img'), {
         src: src,
-        id: 'new_cheese',
-        style: `height: ${height}px; grid-area: 1/1`,
+        id: 'new_cheese'
     })
+    Object.assign(img.style, {
+        gridArea: '1/1',
+        zIndex: 999,
+        ...styles,
+    });
+    return img;
 }

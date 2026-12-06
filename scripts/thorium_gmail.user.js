@@ -8,6 +8,7 @@
 // @match       *://mail.google.com/*
 // @grant       none
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/repeater.js
+// @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/edit_elements.js
 // ==/UserScript==
 
 CHEESE = "https://static.wikia.nocookie.net/mindustry-unofficial/images/4/48/Thorium.png/revision/latest?cb=20210123102458"
@@ -27,11 +28,7 @@ function replace() {
   og_icon.style.gridArea = '1 / 1';
   og_icon.style.clipPath = 'inset(0 0 0 40px)';
 
-  container.appendChild(Object.assign(document.createElement('img'), {
-    src: CHEESE,
-    id: 'new_cheese',
-    style: 'height: 40px; grid-area: 1/1',
-  }));
+  container.appendChild(createImage(CHEESE, {height: '40px'}));
   return true;
 }
 

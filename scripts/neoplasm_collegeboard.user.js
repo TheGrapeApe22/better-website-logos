@@ -8,13 +8,12 @@
 // @match       *://*.collegeboard.org/*
 // @grant       none
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/repeater.js
+// @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/edit_elements.js
 // ==/UserScript==
 
 CHEESE = "data:image/webp;base64,UklGRo4AAABXRUJQVlA4TIEAAAAvH8AHEA5HbSRJEowltrwGdFUfNUMg4xMSCyb+ErGlsU8gkIaEBpih/k9AXvx/YIR2joF0zHEvC+b4TFbMcfYrnbEtDxU4cAkP/VzgCsAIbQOwlcL6IdxTWe9FAawT9ld8g0ADoO65QAWw7tiz9pZ2Dljsc8dL2UnS5XCRtuS45KMA"
 
-// set tab icon
-document.querySelectorAll('head > link[rel~="icon"]').forEach(item => {item.setAttribute("href", CHEESE);});
-
+setTabIcon(CHEESE);
 
 function replace() {
   if (document.querySelector('#new_cheese')) return true;
@@ -24,11 +23,7 @@ function replace() {
     return false;
 
   const og_icon = desc.parentElement;
-  og_icon.parentElement.prepend(Object.assign(document.createElement('img'), {
-    src: CHEESE,
-    id: 'new_cheese',
-    style: 'height: 30px;',
-  }));
+  og_icon.parentElement.prepend(createImage(CHEESE, {height: '30px'}));
   og_icon.remove();
 
   return true;
