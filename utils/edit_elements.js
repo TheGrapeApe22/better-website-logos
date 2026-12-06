@@ -24,8 +24,8 @@ function createIcon(src, styles) {
     return img;
 }
 
-function overlayIcon(oldIcon, newIcon, { cropLeft='0', doc=document } = {}) {
-    if (doc.querySelector('#new_cheese'))
+function overlayIcon(oldIcon, newIcon, cropLeft='0') {
+    if (document.querySelector('#new_cheese'))
         return true;
 
     if (!oldIcon) return false;
@@ -36,4 +36,15 @@ function overlayIcon(oldIcon, newIcon, { cropLeft='0', doc=document } = {}) {
     container.style.display = 'grid';
     container.style.alignItems = 'center';
     container.appendChild(newIcon);
+
+    return true;
+}
+
+function replaceIcon(oldIcon, newIcon) {
+    if (document.querySelector('#new_cheese')) return true;
+    
+    if (!oldIcon) return false;
+    oldIcon.remove();
+    oldIcon.parentElement.prepend(newIcon);
+    return true;
 }

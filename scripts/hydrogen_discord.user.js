@@ -22,13 +22,18 @@ setTabIcon(CHEESE);
 })).observe(iconElement, {attributeFilter: ['href']});
 
 // top left logo
-function replace() {
-  const container = document.querySelector('div.childWrapper_JJ-hgR.childWrapperNoHoverBg_JJ-hgR');
-  if (!container) return false;
+// function replace() {
+  // const container = document.querySelector('div.childWrapper_JJ-hgR.childWrapperNoHoverBg_JJ-hgR');
+  // if (!container) return false;
 
-  container.querySelector('svg').remove();
-  container.appendChild(createIcon(CHEESE, {height: '26px'}));
-  return true;
-}
+  // container.querySelector('svg').remove();
+  // container.appendChild(createIcon(CHEESE, {height: '26px'}));
+  // return true;
+// }
 
-repeat(replace);
+repeat(() => {
+  replaceIcon(
+    document.querySelector('div.childWrapper_JJ-hgR.childWrapperNoHoverBg_JJ-hgR > svg'),
+    createIcon(CHEESE, {height: '26px'})
+  );
+});
