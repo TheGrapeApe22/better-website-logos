@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name        graphite_google
+// @name        google_graphite
 // @namespace   better_website_logos
 // @tag         better_website_logos
 // @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/2/22/Graphite.png/revision/latest?cb=20210123102320

@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name        neoplasm_collegeboard
+// @name        collegeboard_neoplasm
 // @namespace   better_website_logos
 // @tag         better_website_logos
 // @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/f/fe/Neoplasm.png

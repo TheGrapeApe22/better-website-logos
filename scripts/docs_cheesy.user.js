@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name        cheesy_docs
+// @name        docs_cheesy
 // @namespace   better_website_logos
 // @tag         better_website_logos
 // @icon        https://assets.streamlinehq.com/image/private/w_512,h_512,ar_1/f_auto/v1/icons/1/cheese-wedge-q0q6qtjkwiiw3et7lmiof.png/cheese-wedge-69k3zsn482n6y8ul49j4s.png

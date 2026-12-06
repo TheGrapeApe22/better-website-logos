@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name        hydrogen discord
+// @name        discord_hydrogen
 // @namespace   better_website_logos
 // @tag         better_website_logos
 // @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/e/ed/Hydrogen.png

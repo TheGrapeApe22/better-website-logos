@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name        thorium_gmail
+// @name        gmail_thorium
 // @namespace   better_website_logos
 // @tag         better_website_logos
 // @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/4/48/Thorium.png/revision/latest?cb=20210123102458
