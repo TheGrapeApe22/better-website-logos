@@ -12,13 +12,22 @@
 // ==/UserScript==
 
 const CHEESE = 'https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/HD_beryl.webp';
+const GOOLOGY = 'https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/goology.png';
+const GOOLOGY_DARK = 'https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/goology_dark.png';
 
 setTabIcon(CHEESE);
 
+// top left logo
 replaceIcon(
   document.querySelector('a[data-sgy-sitenav="header-logo"] > svg'),
   createIcon(CHEESE, {width: '32px'})
 );
+
+// right of top left logo
+document.documentElement.style.setProperty(
+    '--background-url',
+    `url(${document.documentElement.style.getPropertyValue('--background-url').includes('schoology-plus') ? GOOLOGY : GOOLOGY_DARK})`
+)
 
 // google signin stuff
 const oldIcon = document.querySelector('#yDmH0d > c-wiz > main > div.zIgDIc > c-wiz > div > img');
