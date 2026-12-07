@@ -18,11 +18,9 @@ function setTabIcon(src) {
 function createIcon(src, styles, id='new_cheese') {
     const img = Object.assign(document.createElement('img'), {
         src: src,
-        id: id
+        id: id,
+        style: ''
     });
-    console.log('CHEESE');
-    console.log(img);
-    console.log(img.style);
     Object.assign(img.style, {
         gridArea: '1/1',
         zIndex: 999,
