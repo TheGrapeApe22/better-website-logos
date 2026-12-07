@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name        gmail_thorium
+// @name        gmail_grapes
 // @namespace   better_website_logos
 // @tag         better_website_logos
-// @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/4/48/Thorium.png
+// @icon        https://assets.streamlinehq.com/image/private/w_512,h_512,ar_1/f_auto/v1/icons/2/grapes-r90n8vc4mxdmxua53ax34.png/grapes-tdoq6u9a0eoh7wvcoeqk9u.png
 // @author      https://github.com/TheGrapeApe22
 
 // @match       *://mail.google.com/*
@@ -11,15 +11,21 @@
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/edit_elements.js
 // ==/UserScript==
 
-CHEESE = "https://static.wikia.nocookie.net/mindustry-unofficial/images/4/48/Thorium.png"
-SELECTOR = "img.gb_nd[role=presentation]"
+const CHEESE = 'https://assets.streamlinehq.com/image/private/w_512,h_512,ar_1/f_auto/v1/icons/2/grapes-r90n8vc4mxdmxua53ax34.png/grapes-tdoq6u9a0eoh7wvcoeqk9u.png';
+// const THORIUM = "https://static.wikia.nocookie.net/mindustry-unofficial/images/4/48/Thorium.png";
+const GRMAIL = 'https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/grmail.png';
+const SELECTOR = 'img.gb_nd[role=presentation]';
 
 setTabIcon(CHEESE);
 
 repeat((() => {
-  overlayIcon(
-    document.querySelector(SELECTOR),
-    createIcon(CHEESE, {height: '40px'}),
-    '40px'
-  );
+  // overlayIcon(
+  //   document.querySelector(SELECTOR),
+  //   createIcon(THORIUM, {height: '40px'}),
+  //   '40px'
+  // );
+
+  const logo = document.querySelector(SELECTOR);
+  if (logo)
+    Object.assign(logo, { src: GRMAIL, srcset: '' });
 }));
