@@ -15,18 +15,18 @@ const CHEESE = 'https://assets.streamlinehq.com/image/private/w_512,h_512,ar_1/f
 setTabIcon(CHEESE);
 
 // fix icon in doc editor page
+const oldIcon = document.querySelector('#docs-branding-logo > div > div');
+if (oldIcon) {
+  Object.assign(oldIcon.parentElement.style, {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  });
+}
 replaceIcon(
-  document.querySelector('#docs-branding-logo > div > div'),
+  oldIcon,
   createIcon(CHEESE, {width: '32px'})
 );
-// const container = document.querySelector('#docs-branding-logo > div > div');
-// if (container) {
-//   Object.assign(container.style, {
-//     display: 'flex',
-//     alignItems: 'center',
-//     justifyContent: 'center',
-//   });
-// }
 
 // fix icon in home page
 const homeIcon = document.querySelector('#gb > div.gb_8d.gb_be.gb_le > div.gb_fe.gb_Pd.gb_Qd > div.gb_hd > div > a > img');

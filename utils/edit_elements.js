@@ -48,17 +48,9 @@ function replaceIcon(oldIcon, newIcon) {
     if (document.querySelector('#new_cheese')) return true;
     
     if (!oldIcon) return false;
-    
-    const container = oldIcon.parentElement;
-    container.prepend(newIcon);
-
-    Object.assign(container.style, {
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-    });
-    
+    oldIcon.parentElement.prepend(newIcon);
     oldIcon.remove();
+    
     return true;
 }
 
