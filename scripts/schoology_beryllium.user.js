@@ -27,7 +27,11 @@ replaceIcon(
 // right of top left logo
 repeat(() => {
   document.documentElement.style.setProperty('--background-url', GOOLOGY);
-  document.querySelector('[data-sgy-sitenav="custom-header-logo"]')?.setAttribute('src', GOOLOGY_DARK);
+
+  replaceIcon(
+    document.querySelector('a[data-sgy-sitenav="custom-header-logo"] > img'),
+    createIcon(GOOLOGY, {height: '30px'}, 'new_cheese_goology')
+  );
 });
 
 // google signin stuff
@@ -38,7 +42,7 @@ if (oldIcon) {
     createIcon(CHEESE, {
       width: `${oldIcon.clientWidth}px`,
       maxHeight: `${oldIcon.clientHeight}px`
-    })
+    }, 'new_cheese_google')
   );
 }
 
