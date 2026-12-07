@@ -12,7 +12,6 @@
 // ==/UserScript==
 
 const CHEESE = 'https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/HD_beryl.webp';
-const REPLACE_TEXT = 'Cheese'
 
 setTabIcon(CHEESE);
 
@@ -36,5 +35,5 @@ if (oldIcon) {
 replaceText(
   ['#headingSubtext > span > button', 'div.dMNVAe'],
   "Schoology",
-  REPLACE_TEXT
+  'Cheese'
 );

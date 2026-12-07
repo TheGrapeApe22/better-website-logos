@@ -6,7 +6,6 @@
 // @author      https://github.com/TheGrapeApe22
 
 // @match       *://github.com/*
-// @match       *://githubusercontent.com/*
 // @grant       none
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/repeater.js
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/edit_elements.js
