@@ -1,7 +1,7 @@
 function setTabIcon(src) {
     const icons = document.querySelectorAll('head > link[rel~="icon"]');
     if (!icons.length) {
-        document.head.appendChild(Object.assign(document.createElement('link'), {
+        document.head?.appendChild(Object.assign(document.createElement('link'), {
             rel: 'icon',
             href: src,
             id: 'new_cheese_icon'

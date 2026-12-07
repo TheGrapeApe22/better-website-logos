@@ -8,6 +8,7 @@
 // @match       *://*.schoology.com/*
 // @include https://accounts.google.com/*signin/accountchooser?*redirect_uri=*.schoology.com*
 // @grant       none
+// @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/repeater.js
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/edit_elements.js
 // ==/UserScript==
 
@@ -24,10 +25,10 @@ replaceIcon(
 );
 
 // right of top left logo
-document.documentElement.style.setProperty(
-    '--background-url',
-    `url(${document.documentElement.style.getPropertyValue('--background-url').includes('schoology-plus') ? GOOLOGY : GOOLOGY_DARK})`
-)
+repeat(() => {
+  document.documentElement.style.setProperty('--background-url', GOOLOGY);
+  document.querySelector('[data-sgy-sitenav="custom-header-logo"]')?.setAttribute('src', GOOLOGY_DARK);
+});
 
 // google signin stuff
 const oldIcon = document.querySelector('#yDmH0d > c-wiz > main > div.zIgDIc > c-wiz > div > img');
