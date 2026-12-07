@@ -34,6 +34,9 @@ repeat(() => {
   );
 });
 
+// tab title
+replaceText(['head > title'], "Schoology", "Goology")
+
 // google signin stuff
 const oldIcon = document.querySelector('#yDmH0d > c-wiz > main > div.zIgDIc > c-wiz > div > img');
 if (oldIcon) {
