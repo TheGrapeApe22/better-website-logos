@@ -16,13 +16,15 @@ const CHEESE = 'https://static.wikia.nocookie.net/mindustry-unofficial/images/d/
 setTabIcon(CHEESE);
 
 const oldIcon = document.querySelector('.a19L2.TrZEUc');
-replaceIcon(
-  oldIcon,
-  createIcon(CHEESE, {
-    width: `${oldIcon.clientWidth}px`,
-    maxHeight: `${oldIcon.clientHeight}px`
-  }, 'new_cheese_google')
-);
+if (oldIcon) {
+  replaceIcon(
+    oldIcon,
+    createIcon(CHEESE, {
+      width: `${oldIcon.clientWidth}px`,
+      maxHeight: `${oldIcon.clientHeight}px`
+    }, 'new_cheese_google')
+  );
+}
 
 replaceText(
   ['.WHUyzc', '[jsname="VdSJob"] > span'],

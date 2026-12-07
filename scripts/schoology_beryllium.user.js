@@ -23,13 +23,15 @@ replaceIcon(
 
 // google signin stuff
 const oldIcon = document.querySelector('#yDmH0d > c-wiz > main > div.zIgDIc > c-wiz > div > img');
-replaceIcon(
-  oldIcon,
-  createIcon(CHEESE, {
-    width: `${oldIcon.clientWidth}px`,
-    maxHeight: `${oldIcon.clientHeight}px`
-  })
-);
+if (oldIcon) {
+  replaceIcon(
+    oldIcon,
+    createIcon(CHEESE, {
+      width: `${oldIcon.clientWidth}px`,
+      maxHeight: `${oldIcon.clientHeight}px`
+    })
+  );
+}
 
 replaceText(
   ['#headingSubtext > span > button', 'div.dMNVAe'],
