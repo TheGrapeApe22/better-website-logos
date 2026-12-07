@@ -26,11 +26,11 @@ replaceIcon(
 
 // right of top left logo
 repeat(() => {
-  document.documentElement.style.setProperty('--background-url', GOOLOGY);
+  document.documentElement.style.setProperty('--background-url', `url(${GOOLOGY})`);
 
   replaceIcon(
     document.querySelector('a[data-sgy-sitenav="custom-header-logo"] > img'),
-    createIcon(GOOLOGY, {height: '30px'}, 'new_cheese_goology')
+    createIcon(GOOLOGY_DARK, {height: '30px'}, 'new_cheese_goology')
   );
 });
 
