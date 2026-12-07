@@ -20,12 +20,21 @@ const is_small = ([
 
 setTabIcon(CHEESE);
 
+// replace the annoying text icon
+const s = document.createElement('style');
+s.textContent = `.okta-form-title.o-form-head::after { content: "🍇" !important; font-size: 40px !important; }`;
+document.head.appendChild(s);
+
 repeat(() => {
   replaceIcon(
     document.querySelector("#desc_logo")?.parentElement,
     createIcon(CHEESE, {height: '30px'})
   );
-  
+  replaceIcon(
+    document.querySelector('[data-test-id="logo"]')?.parentElement,
+    createIcon(CHEESE, {height: '30px'})
+  );
+
   // WHYYY IS THIS A THING.
   const shadowDoc = document.querySelector("cbw-header")?.shadowRoot;
   if (!shadowDoc) return false;
