@@ -45,7 +45,7 @@ if (oldIcon) {
     createIcon(CHEESE, {
       width: `${oldIcon.clientWidth}px`,
       maxHeight: `${oldIcon.clientHeight}px`
-    }, 'new_cheese_google')
+    }, 'new_cheese_schoology')
   );
 }
 
