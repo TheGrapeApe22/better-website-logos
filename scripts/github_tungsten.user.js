@@ -2,7 +2,7 @@
 // @name        github_tungsten
 // @namespace   better_website_logos
 // @tag         better_website_logos
-// @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/a/a3/Tungsten.png/revision/latest?cb=20220601235940
+// @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/a/a3/Tungsten.png
 // @author      https://github.com/TheGrapeApe22
 
 // @match       *://github.com/*

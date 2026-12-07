@@ -2,7 +2,7 @@
 // @name        gmail_thorium
 // @namespace   better_website_logos
 // @tag         better_website_logos
-// @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/4/48/Thorium.png/revision/latest?cb=20210123102458
+// @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/4/48/Thorium.png
 // @author      https://github.com/TheGrapeApe22
 
 // @match       *://mail.google.com/*
@@ -11,7 +11,7 @@
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/edit_elements.js
 // ==/UserScript==
 
-CHEESE = "https://static.wikia.nocookie.net/mindustry-unofficial/images/4/48/Thorium.png/revision/latest?cb=20210123102458"
+CHEESE = "https://static.wikia.nocookie.net/mindustry-unofficial/images/4/48/Thorium.png"
 SELECTOR = "img.gb_nd[role=presentation]"
 
 setTabIcon(CHEESE);
