@@ -29,3 +29,14 @@ repeat(() => {
     createIcon(CHEESE, {height: '26px'})
   );
 });
+
+
+// tab title
+const title = document.querySelector('head > title');
+title.innerText = title.innerText.replaceAll("Discord", "Hydrogen");
+
+(new MutationObserver(() => {
+  const replace = title.innerText.replaceAll("Discord", "Hydrogen");
+  if (title.innerText != replace)
+    title.innerText = replace;
+})).observe(title, {characterData: true, childList: true, subtree: true});
