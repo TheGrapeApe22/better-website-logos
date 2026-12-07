@@ -1,7 +1,8 @@
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function repeat(func, times = 5, delay = 2000) {
-  for (let i = 0; i < times; i++) {
+async function repeat(func) {
+  const delays = [1000, 1000, 1000, 1000, 2000, 4000];
+  for (const delay of delays) {
     await sleep(delay);
     await func();
   }
