@@ -15,10 +15,10 @@ function setTabIcon(src) {
     }
 }
 
-function createIcon(src, styles) {
+function createIcon(src, styles, id='new_cheese') {
     const img = Object.assign(document.createElement('img'), {
         src: src,
-        id: 'new_cheese'
+        id: id
     })
     Object.assign(img.style, {
         gridArea: '1/1',
@@ -29,7 +29,7 @@ function createIcon(src, styles) {
 }
 
 function overlayIcon(oldIcon, newIcon, cropLeft='0') {
-    if (document.querySelector('#new_cheese'))
+    if (document.querySelector(`#${newIcon.id}`))
         return true;
 
     if (!oldIcon) return false;
@@ -45,7 +45,7 @@ function overlayIcon(oldIcon, newIcon, cropLeft='0') {
 }
 
 function replaceIcon(oldIcon, newIcon) {
-    if (document.querySelector('#new_cheese')) return true;
+    if (document.querySelector(`#${newIcon.id}`)) return true;
     
     if (!oldIcon) return false;
     oldIcon.parentElement.prepend(newIcon);

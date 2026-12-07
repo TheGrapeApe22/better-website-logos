@@ -22,9 +22,13 @@ replaceIcon(
 );
 
 // google signin stuff
+const oldIcon = document.querySelector('#yDmH0d > c-wiz > main > div.zIgDIc > c-wiz > div > img');
 replaceIcon(
-  document.querySelector('#yDmH0d > c-wiz > main > div.zIgDIc > c-wiz > div > img'),
-  createIcon(CHEESE, {width: '48px', maxHeight: '48px'})
+  oldIcon,
+  createIcon(CHEESE, {
+    width: `${oldIcon.clientWidth}px`,
+    maxHeight: `${oldIcon.clientHeight}px`
+  })
 );
 
 replaceText(
