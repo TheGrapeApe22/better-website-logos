@@ -32,13 +32,7 @@ replaceIcon(
 );
 
 replaceText(
-  document.querySelector('#headingSubtext > span > button'),
-  "Schoology",
-  REPLACE_TEXT
-);
-
-replaceText(
-  document.querySelector("div.dMNVAe"),
+  ['#headingSubtext > span > button', 'div.dMNVAe'],
   "Schoology",
   REPLACE_TEXT
 );

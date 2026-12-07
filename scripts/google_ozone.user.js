@@ -2,7 +2,7 @@
 // @name        google_ozone
 // @namespace   better_website_logos
 // @tag         better_website_logos
-// @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/d/de/Ozone.png
+// @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/d/de/Ozone.png/revision/latest
 // @author      https://github.com/TheGrapeApe22
 
 // @match       *://www.google.com/*
@@ -11,7 +11,7 @@
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/edit_elements.js
 // ==/UserScript==
 
-const CHEESE = 'https://static.wikia.nocookie.net/mindustry-unofficial/images/d/de/Ozone.png';
+const CHEESE = 'https://static.wikia.nocookie.net/mindustry-unofficial/images/d/de/Ozone.png/revision/latest';
 
 setTabIcon(CHEESE);
 
@@ -23,3 +23,9 @@ replaceIcon(
     maxHeight: `${oldIcon.clientHeight}px`
   }, 'new_cheese_google')
 );
+
+replaceText(
+  ['.WHUyzc', '[jsname="VdSJob"] > span'],
+  'Google',
+  'Ozone'
+)

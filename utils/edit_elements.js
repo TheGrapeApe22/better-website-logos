@@ -54,10 +54,13 @@ function replaceIcon(oldIcon, newIcon) {
     return true;
 }
 
-function replaceText(el, oldText, newText) {
-    if (!el) return;
-    el.childNodes.forEach(node => {
-        if (node.nodeType === Node.TEXT_NODE)
-            node.nodeValue = node.nodeValue.replaceAll(oldText, newText);
-    });
+function replaceText(selectors, oldText, newText) {
+    for (const s of selectors) {
+        const el = document.querySelector(s);
+        if (!el) return;
+        el.childNodes.forEach(node => {
+            if (node.nodeType === Node.TEXT_NODE)
+                node.nodeValue = node.nodeValue.replaceAll(oldText, newText);
+        });
+    }
 }
