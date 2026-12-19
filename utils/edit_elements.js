@@ -15,10 +15,10 @@ function setTabIcon(src) {
     }
 }
 
-function createIcon(src, styles, id='new_cheese') {
+function createIcon(src, styles, id) {
     const img = Object.assign(document.createElement('img'), {
         src: src,
-        id: id,
+        id: `new_cheese_${id}`,
         style: ''
     });
     Object.assign(img.style, {
@@ -30,10 +30,9 @@ function createIcon(src, styles, id='new_cheese') {
 }
 
 function overlayIcon(oldIcon, newIcon, cropLeft='0') {
-    if (document.querySelector(`#${newIcon.id}`))
-        return true;
-
-    if (!oldIcon) return false;
+    if (document.querySelector(`#${newIcon.id}`)) return; // success
+    if (!oldIcon) return; // failure
+    
     oldIcon.style.gridArea = '1 / 1';
     oldIcon.style.clipPath = `inset(0 0 0 ${cropLeft})`;
 
@@ -41,18 +40,14 @@ function overlayIcon(oldIcon, newIcon, cropLeft='0') {
     container.style.display = 'grid';
     container.style.alignItems = 'center';
     container.appendChild(newIcon);
-
-    return true;
 }
 
 function replaceIcon(oldIcon, newIcon) {
-    if (document.querySelector(`#${newIcon.id}`)) return true;
-    
-    if (!oldIcon) return false;
+    if (document.querySelector(`#${newIcon.id}`)) return; // success
+    if (!oldIcon) return; // failure
+
     oldIcon.parentElement.prepend(newIcon);
     oldIcon.remove();
-    
-    return true;
 }
 
 function replaceText(selectors, oldText, newText) {
@@ -64,4 +59,47 @@ function replaceText(selectors, oldText, newText) {
                 node.nodeValue = node.nodeValue.replaceAll(oldText, newText);
         });
     }
+}
+
+function applyPersistent(el, attr, fn) {
+    if (!el) return;
+
+    (new MutationObserver(() => {
+        fn(el);
+    })).observe(el, {attributeFilter: [attr], characterData: true});
+
+    fn(el);
+}
+
+function replaceAttributePersistent(el, attr, newValue) {
+    applyPersistent(el, attr, e => {
+        if (e.getAttribute(attr) !== newValue)
+            e.setAttribute(attr, newValue);
+    });
+}
+
+function replaceTextPersistent(el, attr, oldText, newText) {
+    applyPersistent(el, attr, e => {
+        e.childNodes.forEach(node => {
+            if (node.nodeType === Node.TEXT_NODE)
+                node.nodeValue = node.nodeValue.replaceAll(oldText, newText);
+        });
+    });
+}
+
+function awaitElement(selector) {
+    return new Promise(resolve => {
+        const el = document.querySelector(selector);
+        if (el) return resolve(el);
+
+        const observer = new MutationObserver(() => {
+            const el = document.querySelector(selector);
+            if (el) {
+                observer.disconnect();
+                resolve(el);
+            }
+        });
+
+        observer.observe(document.documentElement, {childList: true, subtree: true});
+    });
 }

@@ -29,8 +29,11 @@ replaceIcon(
 );
 
 // fix icon in home page
-const homeIcon = document.querySelector('#gb > div.gb_8d.gb_be.gb_le > div.gb_fe.gb_Pd.gb_Qd > div.gb_hd > div > a > img');
-if (homeIcon) {
-  homeIcon.src = CHEESE;
-  homeIcon.srcset = CHEESE;
-}
+// TODO: persistent
+const homeIcon = document.querySelector('[aria-label="Docs"] > img');
+// if (homeIcon) {
+//   homeIcon.src = CHEESE;
+//   homeIcon.srcset = CHEESE;
+// }
+replaceAttributePersistent(homeIcon, 'src', CHEESE);
+replaceAttributePersistent(homeIcon, 'srcset', CHEESE);

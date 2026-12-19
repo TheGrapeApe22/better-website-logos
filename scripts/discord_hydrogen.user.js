@@ -14,29 +14,23 @@
 const CHEESE = 'data:image/webp;base64,UklGRugAAABXRUJQVlA4TNsAAAAvH8AHEAanESBJSv6BtDtHLjhcZzJP91Lgt420jeRfQdGjt/Lo0SQpbNu2+f9iplMG2UYSeZAxP8hATmQM3LZtJLuIc3vkFfefxIIlqyaWOUl+YF1La4harLGSYk24ZRlXwL/v5XBZLABAz+jzv+V7hDWjAEHNrLEY30AXUJpZ1B3rAFkARV47sd6459I31b9h5QFaYHkMqy/D8hgW6hDA3Kz/C6ADrPEwJwc0SllMnmrBwNX8rXO5tYtdAacBLuDSSYAVAAk428tdjKjRzr5Go+4TcYnrhZF+SRcA';
 
 // tab icon
-setTabIcon(CHEESE);
+// setTabIcon(CHEESE);
+// const tabIcon = document.querySelector('link[rel=icon]');
+replaceAttributePersistent(document.querySelector('link[rel=icon]'), 'href', CHEESE);
 
-const tabIcon = document.querySelector('link[rel=icon]');
-
-(new MutationObserver((mutations) => {
-  if (tabIcon.href != CHEESE)
-    tabIcon.href = CHEESE;
-})).observe(tabIcon, {attributeFilter: ['href']});
-
-repeat(() => {
-  replaceIcon(
-    document.querySelector('div.childWrapper_JJ-hgR.childWrapperNoHoverBg_JJ-hgR > svg'),
-    createIcon(CHEESE, {height: '26px'})
-  );
-});
+(async () => {
+  const topLeftIcon = await awaitElement('div.childWrapper_JJ-hgR.childWrapperNoHoverBg_JJ-hgR > svg');
+  replaceIcon(topLeftIcon, createIcon(CHEESE, {height: '26px'}));
+})();
 
 
 // tab title
-const title = document.querySelector('head > title');
-title.innerText = title.innerText.replaceAll("Discord", "Hydrogen");
+// const title = document.querySelector('head > title');
+// title.innerText = title.innerText.replaceAll("Discord", "Hydrogen");
 
-(new MutationObserver(() => {
-  const replace = title.innerText.replaceAll("Discord", "Hydrogen");
-  if (title.innerText != replace)
-    title.innerText = replace;
-})).observe(title, {characterData: true, childList: true, subtree: true});
+// (new MutationObserver(() => {
+//   const replace = title.innerText.replaceAll("Discord", "Hydrogen");
+//   if (title.innerText != replace)
+//     title.innerText = replace;
+// })).observe(title, {characterData: true, childList: true, subtree: true});
+
