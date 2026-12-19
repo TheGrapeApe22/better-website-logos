@@ -72,7 +72,7 @@ function overlayIcon(oldIcon, newIcon, cropLeft='0') {
     container.appendChild(newIcon);
 }
 
-function replaceIcon(oldIcon, newIcon, matchOldSize = true) {
+function replaceIcon(oldIcon, newIcon, matchOldSize = false) {
     if (document.querySelector(`#${newIcon.id}`)) return; // success
     if (!oldIcon) return; // failure
 
