@@ -16,13 +16,12 @@ const CHEESE = 'data:image/webp;base64,UklGRugAAABXRUJQVlA4TNsAAAAvH8AHEAanESBJS
 // tab icon
 // setTabIcon(CHEESE);
 // const tabIcon = document.querySelector('link[rel=icon]');
-replaceAttributePersistent(document.querySelector('link[rel=icon]'), 'href', CHEESE);
+setAttributePermanently(document.querySelector('link[rel=icon]'), 'href', CHEESE);
 
-(async () => {
-  const topLeftIcon = await waitForElement('div.childWrapper_JJ-hgR.childWrapperNoHoverBg_JJ-hgR > svg');
-  replaceIcon(topLeftIcon, createIcon(CHEESE, 'topLeftIcon', {height: '26px'}));
-})();
-
+applyWhenAvailable(
+  'div.childWrapper_JJ-hgR > svg',
+  el => replaceIcon(el, createIcon(CHEESE, 'topLeftIcon', {height: '26px'}))
+);
 
 // tab title
 // const title = document.querySelector('head > title');
@@ -34,3 +33,7 @@ replaceAttributePersistent(document.querySelector('link[rel=icon]'), 'href', CHE
 //     title.innerText = replace;
 // })).observe(title, {characterData: true, childList: true, subtree: true});
 
+applyWhenAvailable(
+  'head > title',
+  el => filterText(el, "Discord", "Hydrogen", true)
+);

@@ -15,10 +15,15 @@ const CHEESE = 'data:image/webp;base64,UklGRhwBAABXRUJQVlA4TBABAAAvH8AHEK+gpm0jK
 
 setTabIcon(CHEESE);
 
-repeat((() => {
-  overlayIcon(
-    document.querySelector('#yt-ringo2-svg_yt9'),
-    createIcon(CHEESE, 'youtube_top_left_icon', {height: '24px'}),
-    '30px'
-  );
-}));
+// repeat((() => {
+//   overlayIcon(
+//     document.querySelector('#yt-ringo2-svg_yt9'),
+//     createIcon(CHEESE, 'youtube_top_left_icon', {height: '24px'}),
+//     '30px'
+//   );
+// }));
+
+applyWhenAvailable(
+  '#yt-ringo2-svg_yt9',
+  el => overlayIcon(el, createIcon(CHEESE, 'youtube_top_left_icon', {height: '24px'}), '30px')
+);

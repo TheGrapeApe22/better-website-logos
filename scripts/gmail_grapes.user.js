@@ -18,8 +18,16 @@ const SELECTOR = 'img.gb_nd[role=presentation]';
 
 setTabIcon(CHEESE);
 
-repeat((() => {
-  const logo = document.querySelector(SELECTOR);
-  if (logo)
-    Object.assign(logo, { src: GRMAIL, srcset: '' });
-}));
+// repeat((() => {
+//   const logo = document.querySelector(SELECTOR);
+//   if (logo)
+//     Object.assign(logo, { src: GRMAIL, srcset: '' });
+// }));
+
+applyWhenAvailable(
+  'img.gb_nd[role=presentation]',
+  el => {
+    setAttributePermanently(el, 'src', GRMAIL);
+    setAttributePermanently(el, 'srcset', '');
+  }
+);

@@ -16,21 +16,17 @@ setTabIcon(CHEESE);
 
 // fix icon in doc editor page
 
-(async () => {
-    const oldDiv = await waitForElement('#docs-branding-logo > div > div');
-    Object.assign(oldDiv.parentElement.style, {
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-    });
-    replaceIcon(
-      oldDiv,
-      createIcon(CHEESE, 'docs_editor_icon', {width: '32px'})
-    );
-})();
+applyWhenAvailable('#docs-branding-logo > div > div', oldDiv => {
+  Object.assign(oldDiv.parentElement.style, {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  });
+  
+  replaceIcon(oldDiv, createIcon(CHEESE, 'docs_editor_icon', {width: '32px'}));
+});
 
 // fix icon in home page
-// TODO: persistent
 const homeIcon = document.querySelector('[aria-label="Docs"] > img');
-replaceAttributePersistent(homeIcon, 'src', CHEESE);
-replaceAttributePersistent(homeIcon, 'srcset', CHEESE);
+setAttributePermanently(homeIcon, 'src', CHEESE);
+setAttributePermanently(homeIcon, 'srcset', '');

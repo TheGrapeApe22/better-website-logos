@@ -16,27 +16,29 @@ const CHEESE = 'https://static.wikia.nocookie.net/mindustry-unofficial/images/d/
 
 setTabIcon(CHEESE);
 
-(async () =>
-  replaceIcon(
-    await waitForElement('.a19L2.TrZEUc'),
-    createIcon(CHEESE, 'google_login_icon'),
-    true
+applyWhenAvailable(
+  '.a19L2.TrZEUc',
+  el => replaceIcon(el, createIcon(CHEESE, 'google_login_icon'), true)
+);
+
+// function doStuff() {
+//   replaceText(
+//     ['.WHUyzc', '[jsname="VdSJob"] > span'],
+//     'Google',
+//     'Ozone'
+//   )  
+// }
+
+const text_selectors = [
+  '.WHUyzc',
+  '[jsname="VdSJob"] > span'
+];
+
+text_selectors.forEach(selector =>
+  applyWhenAvailable(
+    selector, el => filterText(el, 'Google', 'Ozone', true)
   )
-)();
+);
 
-function doStuff() {
-  // replaceText(
-  //   ['.WHUyzc', '[jsname="VdSJob"] > span'],
-  //   'Google',
-  //   'Ozone'
-  // )
-
-  const text_selectors = ['.WHUyzc', '[jsname="VdSJob"] > span'];
-  text_selectors.forEach(s => {
-    filterText(document.querySelector(s), 'Google', 'Ozone')
-  });
-}
-
-doStuff();
-
-document.addEventListener("click", () => { repeat(doStuff); });
+// doStuff();
+// document.addEventListener("click", () => { repeat(doStuff); });

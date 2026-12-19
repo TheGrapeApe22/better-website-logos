@@ -1,17 +1,47 @@
+function waitForElement(selector) {
+    return new Promise(resolve => {
+        const el = document.querySelector(selector);
+        if (el) return resolve(el);
+
+        const observer = new MutationObserver(() => {
+            const el = document.querySelector(selector);
+            if (el) {
+                observer.disconnect();
+                resolve(el);
+            }
+        });
+
+        observer.observe(document.documentElement, {childList: true, subtree: true});
+    });
+}
+
+async function applyWhenAvailable(selector, fn) {
+    fn(await waitForElement(selector));
+}
+
+function setAttributePermanently(el, attr, newValue) {
+    if (!el) return;
+    
+    const do_replacement = () => {
+        if (el.getAttribute(attr) !== newValue)
+            el.setAttribute(attr, newValue);
+    };
+
+    (new MutationObserver(do_replacement)).observe(el, {attributeFilter: [attr]});
+    do_replacement();
+}
+
 function setTabIcon(src) {
-    const icons = document.querySelectorAll('head > link[rel~="icon"]');
-    if (!icons.length) {
+    const icon = document.querySelector('head > link[rel~="icon"]');
+    if (icon) {
+        setAttributePermanently(icon, 'href', src);
+    }
+    else {
         document.head?.appendChild(Object.assign(document.createElement('link'), {
             rel: 'icon',
             href: src,
             id: 'new_cheese_icon'
         }));
-    }
-    else {
-        icons.forEach(item => {
-            if (item.href !== src)
-                item.setAttribute("href", src);
-        });
     }
 }
 
@@ -56,18 +86,6 @@ function replaceIcon(oldIcon, newIcon, matchOldSize = true) {
     oldIcon.remove();
 }
 
-function replaceAttributePersistent(el, attr, newValue) {
-    if (!el) return;
-    
-    const do_replacement = () => {
-        if (el.getAttribute(attr) !== newValue)
-            el.setAttribute(attr, newValue);
-    };
-
-    (new MutationObserver(do_replacement)).observe(el, {attributeFilter: [attr], characterData: true});
-    do_replacement();
-}
-
 function filterText(el, oldText, newText, persistent=false) {
     if (!el) return;
 
@@ -82,21 +100,4 @@ function filterText(el, oldText, newText, persistent=false) {
         (new MutationObserver(do_replacement)).observe(el, {characterData: true, subtree: true, childList: true});
 
     do_replacement();
-}
-
-function waitForElement(selector) {
-    return new Promise(resolve => {
-        const el = document.querySelector(selector);
-        if (el) return resolve(el);
-
-        const observer = new MutationObserver(() => {
-            const el = document.querySelector(selector);
-            if (el) {
-                observer.disconnect();
-                resolve(el);
-            }
-        });
-
-        observer.observe(document.documentElement, {childList: true, subtree: true});
-    });
 }
