@@ -15,25 +15,22 @@ const CHEESE = 'https://assets.streamlinehq.com/image/private/w_512,h_512,ar_1/f
 setTabIcon(CHEESE);
 
 // fix icon in doc editor page
-const oldIcon = document.querySelector('#docs-branding-logo > div > div');
-if (oldIcon) {
-  Object.assign(oldIcon.parentElement.style, {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-  });
-}
-replaceIcon(
-  oldIcon,
-  createIcon(CHEESE, {width: '32px'})
-);
+
+(async () => {
+    const oldDiv = await waitForElement('#docs-branding-logo > div > div');
+    Object.assign(oldDiv.parentElement.style, {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+    });
+    replaceIcon(
+      oldDiv,
+      createIcon(CHEESE, 'docs_editor_icon', {width: '32px'})
+    );
+})();
 
 // fix icon in home page
 // TODO: persistent
 const homeIcon = document.querySelector('[aria-label="Docs"] > img');
-// if (homeIcon) {
-//   homeIcon.src = CHEESE;
-//   homeIcon.srcset = CHEESE;
-// }
 replaceAttributePersistent(homeIcon, 'src', CHEESE);
 replaceAttributePersistent(homeIcon, 'srcset', CHEESE);

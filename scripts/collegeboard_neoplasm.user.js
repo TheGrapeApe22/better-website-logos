@@ -27,12 +27,12 @@ document.head.appendChild(s);
 
 repeat(() => {
   replaceIcon(
-    document.querySelector("#desc_logo")?.parentElement,
-    createIcon(CHEESE, {height: '30px'})
+    document.querySelector("#desc_logo?")?.parentElement,
+    createIcon(CHEESE, 'thing1', {height: '30px'})
   );
   replaceIcon(
     document.querySelector('[data-test-id="logo"]')?.parentElement,
-    createIcon(CHEESE, {height: '30px'})
+    createIcon(CHEESE, 'thing2', {height: '30px'})
   );
 
   // WHYYY IS THIS A THING.
@@ -42,7 +42,7 @@ repeat(() => {
 
   return overlayIcon(
     shadowDoc.querySelector('h1.cbw-main-logo.cbw-acorn.cbw-hidden-xs > .cbw-logo > *'),
-    createIcon(CHEESE, {
+    createIcon(CHEESE, 'thing3', {
       height: `${is_small ? 20 : 30}px`,
       margin: `0px 0px 2px ${is_small ? 12 : 8}px`,
       backgroundColor: 'var(--cb-color-text-primary)',

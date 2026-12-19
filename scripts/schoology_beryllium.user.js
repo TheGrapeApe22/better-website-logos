@@ -21,7 +21,7 @@ setTabIcon(CHEESE);
 // top left logo
 replaceIcon(
   document.querySelector('a[data-sgy-sitenav="header-logo"] > svg'),
-  createIcon(CHEESE, {width: '32px'})
+  createIcon(CHEESE, 'schoology_top_left_icon', {width: '32px'})
 );
 
 // right of top left logo
@@ -30,7 +30,7 @@ repeat(() => {
 
   replaceIcon(
     document.querySelector('[data-sgy-sitenav="custom-header-logo"] > img'),
-    createIcon(GOOLOGY_DARK, {height: '30px'}, 'new_cheese_goology')
+    createIcon(GOOLOGY_DARK, 'goology_top_left_logo', {height: '30px'})
   );
 });
 
@@ -42,10 +42,10 @@ const oldIcon = document.querySelector('#yDmH0d > c-wiz > main > div.zIgDIc > c-
 if (oldIcon) {
   replaceIcon(
     oldIcon,
-    createIcon(CHEESE, {
+    createIcon(CHEESE, 'google_signin_icon', {
       width: `${oldIcon.clientWidth}px`,
       maxHeight: `${oldIcon.clientHeight}px`
-    }, 'new_cheese_schoology')
+    })
   );
 }
 

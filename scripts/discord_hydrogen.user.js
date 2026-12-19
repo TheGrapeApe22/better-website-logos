@@ -19,8 +19,8 @@ const CHEESE = 'data:image/webp;base64,UklGRugAAABXRUJQVlA4TNsAAAAvH8AHEAanESBJS
 replaceAttributePersistent(document.querySelector('link[rel=icon]'), 'href', CHEESE);
 
 (async () => {
-  const topLeftIcon = await awaitElement('div.childWrapper_JJ-hgR.childWrapperNoHoverBg_JJ-hgR > svg');
-  replaceIcon(topLeftIcon, createIcon(CHEESE, {height: '26px'}));
+  const topLeftIcon = await waitForElement('div.childWrapper_JJ-hgR.childWrapperNoHoverBg_JJ-hgR > svg');
+  replaceIcon(topLeftIcon, createIcon(CHEESE, 'topLeftIcon', {height: '26px'}));
 })();
 
 

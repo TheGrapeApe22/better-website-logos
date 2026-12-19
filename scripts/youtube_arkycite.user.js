@@ -18,7 +18,7 @@ setTabIcon(CHEESE);
 repeat((() => {
   overlayIcon(
     document.querySelector('#yt-ringo2-svg_yt9'),
-    createIcon(CHEESE, {height: '24px'}),
+    createIcon(CHEESE, 'youtube_top_left_icon', {height: '24px'}),
     '30px'
   );
 }));

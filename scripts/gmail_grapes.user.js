@@ -19,12 +19,6 @@ const SELECTOR = 'img.gb_nd[role=presentation]';
 setTabIcon(CHEESE);
 
 repeat((() => {
-  // overlayIcon(
-  //   document.querySelector(SELECTOR),
-  //   createIcon(THORIUM, {height: '40px'}),
-  //   '40px'
-  // );
-
   const logo = document.querySelector(SELECTOR);
   if (logo)
     Object.assign(logo, { src: GRMAIL, srcset: '' });

@@ -18,6 +18,6 @@ repeat(() => {
   
   replaceIcon(
     document.querySelector('svg.octicon.octicon-mark-github'),
-    createIcon(CHEESE, {width: '32px'})
+    createIcon(CHEESE, 'github_top_left_icon', {width: '32px'})
   );
 });

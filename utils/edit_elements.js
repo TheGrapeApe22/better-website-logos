@@ -15,7 +15,7 @@ function setTabIcon(src) {
     }
 }
 
-function createIcon(src, styles, id) {
+function createIcon(src, id, styles={}) {
     const img = Object.assign(document.createElement('img'), {
         src: src,
         id: `new_cheese_${id}`,
@@ -42,52 +42,49 @@ function overlayIcon(oldIcon, newIcon, cropLeft='0') {
     container.appendChild(newIcon);
 }
 
-function replaceIcon(oldIcon, newIcon) {
+function replaceIcon(oldIcon, newIcon, matchOldSize = true) {
     if (document.querySelector(`#${newIcon.id}`)) return; // success
     if (!oldIcon) return; // failure
+
+    if (matchOldSize) {
+        newIcon.style.maxHeight = `${oldIcon.clientHeight}px`;
+        newIcon.style.maxWidth = `${oldIcon.clientWidth}px`;
+        newIcon.style.width = `${oldIcon.clientWidth}px`;
+    }
 
     oldIcon.parentElement.prepend(newIcon);
     oldIcon.remove();
 }
 
-function replaceText(selectors, oldText, newText) {
-    for (const s of selectors) {
-        const el = document.querySelector(s);
-        if (!el) continue;
+function replaceAttributePersistent(el, attr, newValue) {
+    if (!el) return;
+    
+    const do_replacement = () => {
+        if (el.getAttribute(attr) !== newValue)
+            el.setAttribute(attr, newValue);
+    };
+
+    (new MutationObserver(do_replacement)).observe(el, {attributeFilter: [attr], characterData: true});
+    do_replacement();
+}
+
+function filterText(el, oldText, newText, persistent=false) {
+    if (!el) return;
+
+    const do_replacement = () => {
         el.childNodes.forEach(node => {
             if (node.nodeType === Node.TEXT_NODE)
                 node.nodeValue = node.nodeValue.replaceAll(oldText, newText);
         });
-    }
+    };
+
+    if (persistent)
+        (new MutationObserver(do_replacement)).observe(el, {characterData: true, subtree: true, childList: true});
+
+    do_replacement();
 }
 
-function applyPersistent(el, attr, fn) {
-    if (!el) return;
-
-    (new MutationObserver(() => {
-        fn(el);
-    })).observe(el, {attributeFilter: [attr], characterData: true});
-
-    fn(el);
-}
-
-function replaceAttributePersistent(el, attr, newValue) {
-    applyPersistent(el, attr, e => {
-        if (e.getAttribute(attr) !== newValue)
-            e.setAttribute(attr, newValue);
-    });
-}
-
-function replaceTextPersistent(el, attr, oldText, newText) {
-    applyPersistent(el, attr, e => {
-        e.childNodes.forEach(node => {
-            if (node.nodeType === Node.TEXT_NODE)
-                node.nodeValue = node.nodeValue.replaceAll(oldText, newText);
-        });
-    });
-}
-
-function awaitElement(selector) {
+function waitForElement(selector) {
     return new Promise(resolve => {
         const el = document.querySelector(selector);
         if (el) return resolve(el);
