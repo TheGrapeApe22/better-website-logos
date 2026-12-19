@@ -32,9 +32,9 @@ function setAttributePermanently(el, attr, newValue) {
 }
 
 function setTabIcon(src) {
-    const icon = document.querySelector('head > link[rel~="icon"]');
-    if (icon) {
-        setAttributePermanently(icon, 'href', src);
+    const icons = document.querySelectorAll('head > link[rel~="icon"]');
+    if (icons.length > 0) {
+        icons.forEach(icon => setAttributePermanently(icon, 'href', src));
     }
     else {
         document.head?.appendChild(Object.assign(document.createElement('link'), {
@@ -91,8 +91,11 @@ function filterText(el, oldText, newText, persistent=false) {
 
     const do_replacement = () => {
         el.childNodes.forEach(node => {
-            if (node.nodeType === Node.TEXT_NODE)
-                node.nodeValue = node.nodeValue.replaceAll(oldText, newText);
+            if (node.nodeType === Node.TEXT_NODE) {
+                const newValue = node.nodeValue.replaceAll(oldText, newText);
+                if (node.nodeValue !== newValue)
+                    node.nodeValue = newValue;
+            }
         });
     };
 
