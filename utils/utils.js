@@ -17,9 +17,17 @@ const Utils = {
         });
     },
 
-    async applyWhenAvailable(selector, fn) {
+    async applyWhenAvailable(selector, fn, persistent=false, depth=0) {
         const el = await this.waitForElement(selector);
         fn(el);
+        
+        if (persistent) {
+            if (depth > 100) {
+                console.log(`recursion depth reached for selector "${selector}"`);
+                return;
+            }
+            this.applyWhenAvailable(selector, fn, true, depth + 1);
+        }
     },
 
     setAttribute(el, attr, newValue, persistent=false) {

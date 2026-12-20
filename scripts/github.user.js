@@ -21,8 +21,8 @@ Utils.applyWhenAvailable(selector, el => {
   Utils.replaceIcon(el, Utils.createIcon(ICON, 'github_top_left_icon_1', {width: '32px'}));
 
   // one more time, because github fights back once and only once lol
-  Utils.applyWhenAvailable(
-    selector,
-    el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'github_top_left_icon_2', {width: '32px'}))
-  );
-});
+  // Utils.applyWhenAvailable(
+  //   selector,
+  //   el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'github_top_left_icon_2', {width: '32px'}))
+  // );
+}, true);
