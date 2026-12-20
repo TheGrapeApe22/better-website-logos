@@ -2,7 +2,7 @@
 // @name        collegeboard
 // @namespace   better_website_logos
 // @tag         better_website_logos
-// @icon        https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/poop_emoji.png
+// @icon        https://assets.streamlinehq.com/image/private/w_512,h_512,ar_1/f_auto/v1/icons/1/cheese-wedge-q0q6qtjkwiiw3et7lmiof.png/cheese-wedge-69k3zsn482n6y8ul49j4s.png
 // @author      https://github.com/TheGrapeApe22
 
 // @match       *://*.collegeboard.org/*
@@ -10,11 +10,17 @@
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/utils.js
 // ==/UserScript==
 
-const ICON = Assets.POOP;
+const ICON = Assets.CHEESE;
 const COLLEGEBOARD_LOGO = Assets.CHEESEBOARD;
-const AP_CLASSROOM = Assets.SHIT_CLASSROOM;
+const AP_CLASSROOM = Assets.CHEESE_CLASSROOM;
+const REPLACE_WORD = 'Cheese';
+
+// const ICON = Assets.SHIT;
+// const COLLEGEBOARD_LOGO = Assets.SHITBOARD;
+// const AP_CLASSROOM = Assets.SHIT_CLASSROOM;
+// const REPLACE_WORD = 'Shit';
+
 const MATCH_WORDS = /AP|Advanced Placement|SAT|(?i:College)|(?i:Career)/g;
-const REPLACE_WORD = 'Shit';
 
 Utils.setTabIcon(ICON);
 
@@ -94,12 +100,12 @@ Utils.applyWhenAvailable(
 // top left acorn, https://apclassroom.collegeboard.org
 Utils.applyWhenAvailable(
   ':has(> #desc_logo)',
-  el => Utils.replaceIcon(el, Utils.createIcon(ICON, {height: '25px', paddingRight: '1rem'}, 'acorn_classroom'))
+  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'acorn_ap_classroom', {height: '25px', paddingRight: '1rem'}))
 );
 // i forgot what this was
 Utils.applyWhenAvailable(
   '[data-test-id="logo"]',
-  el => Utils.replaceIcon(el, Utils.createIcon(ICON, {height: '30px'}, 'idk'))
+  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'idk', {height: '30px'}))
 );
 
 Utils.filterAllDocumentText(MATCH_WORDS, REPLACE_WORD);

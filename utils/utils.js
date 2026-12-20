@@ -118,15 +118,16 @@ const Utils = {
     },
 
     attachStyle(cssString, id) {
+        const fullId = `${this.id_prefix}style_${id}`;
         const style = document.createElement('style');
-        style.id = `${this.id_prefix}${id}`;
+        style.id = fullId;
         style.textContent = cssString;
-        if (!document.querySelector(`#${this.id_prefix}${id}`))
+        if (!document.querySelector(`#${fullId}`))
             document.head.appendChild(style.cloneNode(true));
 
         // weird collegeboard thing
         const shadowRoot = document.querySelector("cbw-header")?.shadowRoot;
-        if (shadowRoot && !shadowRoot.querySelector(`#${this.id_prefix}${id}`))
+        if (shadowRoot && !shadowRoot.querySelector(`#${fullId}`))
             shadowRoot.appendChild(style.cloneNode(true));
     },
 
