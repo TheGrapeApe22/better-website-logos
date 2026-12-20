@@ -30,36 +30,20 @@ const setGoologyPro = () => document.documentElement.style.setProperty('--backgr
 (new MutationObserver(setGoologyPro)).observe(document.documentElement, {attributeFilter: ['style']});
 setGoologyPro();
 
-// repeat(() => {
-
-  // replaceIcon(
-  //   document.querySelector('[data-sgy-sitenav="custom-header-logo"] > img'),
-  //   createIcon(GOOLOGY_DARK, 'goology_top_left_logo', {height: '30px'})
-  // );
-// });
-
 applyWhenAvailable(
   '[data-sgy-sitenav="custom-header-logo"] > img',
   el => replaceIcon(el, createIcon(GOOLOGY_DARK, 'goology_top_left_logo', {height: '30px'}))
 );
 
 // tab title
-replaceText(['head > title'], "Schoology", "Goology")
+filterText(document.querySelector('head > title'), 'Schoology', 'Goology');
 
 // google signin stuff
-const oldIcon = document.querySelector('#yDmH0d > c-wiz > main > div.zIgDIc > c-wiz > div > img');
-if (oldIcon) {
-  replaceIcon(
-    oldIcon,
-    createIcon(CHEESE, 'google_signin_icon', {
-      width: `${oldIcon.clientWidth}px`,
-      maxHeight: `${oldIcon.clientHeight}px`
-    })
-  );
-}
-
-replaceText(
-  ['#headingSubtext > span > button', 'div.dMNVAe'],
-  "Schoology",
-  'Cheese'
+applyWhenAvailable(
+  '#yDmH0d > c-wiz > main > div.zIgDIc > c-wiz > div > img',
+  el => replaceIcon(el, createIcon(CHEESE, 'google_signin_icon'), true)
 );
+
+for (const selector of ['#headingSubtext > span > button', 'div.dMNVAe']) {
+  filterText(document.querySelector(selector), 'Schoology', 'Cheese');
+}

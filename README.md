@@ -15,7 +15,7 @@ Works on any browser with a userscript manager. Showcase with [Violentmonkey](ht
 ![](assets/readme/showcase.png)
 
 * `scripts.zip` is provided for easy imports.
-* To customize the images, change the variable called `CHEESE` at the top of any file.
+* To customize the images, change the image url variables at the top of any file, e.g. `ICON`.
 
     * My chosen icons are resources from [Mindustry](https://mindustry-unofficial.fandom.com/wiki/Erekir) + cheese emoji
 * If the original image was a base64 string, you'll likely also have to convert your new image to a base64 string prevent the browser from blocking it. I used [base64-image.de](https://www.base64-image.de/) for this.

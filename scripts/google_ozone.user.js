@@ -12,13 +12,13 @@
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/edit_elements.js
 // ==/UserScript==
 
-const CHEESE = 'https://static.wikia.nocookie.net/mindustry-unofficial/images/d/de/Ozone.png/revision/latest';
+const ICON = 'https://static.wikia.nocookie.net/mindustry-unofficial/images/d/de/Ozone.png/revision/latest';
 
-setTabIcon(CHEESE);
+setTabIcon(ICON);
 
 applyWhenAvailable(
   '.a19L2.TrZEUc',
-  el => replaceIcon(el, createIcon(CHEESE, 'google_login_icon'), true)
+  el => replaceIcon(el, createIcon(ICON, 'google_login_icon'), true)
 );
 
 // function doStuff() {
