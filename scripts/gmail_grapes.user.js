@@ -7,8 +7,7 @@
 
 // @match       *://mail.google.com/*
 // @grant       none
-// @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/repeater.js
-// @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/edit_elements.js
+// @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/utils.js
 // ==/UserScript==
 
 // grapes emoji
@@ -16,22 +15,22 @@ const ICON = 'https://assets.streamlinehq.com/image/private/w_512,h_512,ar_1/f_a
 // grmail icon
 const LOGO = 'https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/grmail.png';
 
-setTabIcon(ICON);
+Utils.setTabIcon(ICON);
 
 // top left logo
-applyWhenAvailable(
+Utils.applyWhenAvailable(
   'img.gb_nd[role=presentation]',
   el => el.src = LOGO
 );
 
 // big gmail logo on loading screen
-applyWhenAvailable(
+Utils.applyWhenAvailable(
   '#loading > div > div:not(.msg) > img',
   el => el.src = ICON
 );
 
 // google workspace logo on the bottom of loading screen
-applyWhenAvailable(
+Utils.applyWhenAvailable(
   '#loading > div > div.msg > img',
   el => {
     el.src = LOGO;

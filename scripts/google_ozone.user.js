@@ -8,37 +8,20 @@
 // @match       *://www.google.com/*
 // @match       *://accounts.google.com/*
 // @grant       none
-// @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/repeater.js
-// @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/edit_elements.js
+// @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/utils.js
 // ==/UserScript==
 
 const ICON = 'https://static.wikia.nocookie.net/mindustry-unofficial/images/d/de/Ozone.png/revision/latest';
 
-setTabIcon(ICON);
+Utils.setTabIcon(ICON);
 
-applyWhenAvailable(
+Utils.applyWhenAvailable(
   '.a19L2.TrZEUc',
-  el => replaceIcon(el, createIcon(ICON, 'google_login_icon'), true)
+  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'google_login_icon'), true)
 );
 
-// function doStuff() {
-//   replaceText(
-//     ['.WHUyzc', '[jsname="VdSJob"] > span'],
-//     'Google',
-//     'Ozone'
-//   )  
-// }
-
-const text_selectors = [
-  '.WHUyzc',
-  '[jsname="VdSJob"] > span'
-];
-
-text_selectors.forEach(selector =>
-  applyWhenAvailable(
-    selector, el => filterText(el, 'Google', 'Ozone', true)
-  )
-);
-
-// doStuff();
-// document.addEventListener("click", () => { repeat(doStuff); });
+for (const selector of ['.WHUyzc', '[jsname="VdSJob"] > span']) {
+  Utils.applyWhenAvailable(
+    selector, el => Utils.filterText(el, 'Google', 'Ozone', true)
+  );
+}

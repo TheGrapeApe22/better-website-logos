@@ -7,24 +7,23 @@
 
 // @match       *://discord.com/*
 // @grant       none
-// @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/repeater.js
-// @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/edit_elements.js
+// @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/utils.js
 // ==/UserScript==
 
 // hydrogen from mindustry
 const ICON = 'data:image/webp;base64,UklGRugAAABXRUJQVlA4TNsAAAAvH8AHEAanESBJSv6BtDtHLjhcZzJP91Lgt420jeRfQdGjt/Lo0SQpbNu2+f9iplMG2UYSeZAxP8hATmQM3LZtJLuIc3vkFfefxIIlqyaWOUl+YF1La4harLGSYk24ZRlXwL/v5XBZLABAz+jzv+V7hDWjAEHNrLEY30AXUJpZ1B3rAFkARV47sd6459I31b9h5QFaYHkMqy/D8hgW6hDA3Kz/C6ADrPEwJwc0SllMnmrBwNX8rXO5tYtdAacBLuDSSYAVAAk428tdjKjRzr5Go+4TcYnrhZF+SRcA';
 
 // tab icon
-setTabIcon(ICON);
+Utils.setTabIcon(ICON);
 
 // top left icon
-applyWhenAvailable(
+Utils.applyWhenAvailable(
   'div.childWrapper_JJ-hgR > svg',
-  el => replaceIcon(el, createIcon(ICON, 'top_left_icon', {height: '26px'}))
+  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'top_left_icon', {height: '26px'}))
 );
 
 // tab title
-applyWhenAvailable(
+Utils.applyWhenAvailable(
   'head > title',
-  el => filterText(el, "Discord", "Hydrogen", true)
+  el => Utils.filterText(el, "Discord", "Hydrogen", true)
 );
