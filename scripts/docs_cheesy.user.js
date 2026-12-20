@@ -28,6 +28,6 @@ Utils.applyWhenAvailable('#docs-branding-logo > div > div', oldDiv => {
 });
 
 // fix icon in home page
-const homeIcon = document.querySelector('[aria-label="Docs"] > img');
-Utils.setAttribute(homeIcon, 'src', ICON);
-Utils.setAttribute(homeIcon, 'srcset', '');
+Utils.applyWhenAvailable('[aria-label="Docs"] > img', homeIcon => {
+  Utils.setAttribute(homeIcon, 'src', ICON, true);
+});

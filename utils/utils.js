@@ -21,20 +21,21 @@ const Utils = {
         fn(el);
     },
 
-    setAttribute(el, attr, newValue, permanent=false) {
+    setAttribute(el, attr, newValue, persistent=false) {
         if (!el) return;
         
         const do_replacement = () => {
             if (el.getAttribute(attr) !== newValue)
                 el.setAttribute(attr, newValue);
+            
+            // srcset thing
+            if (attr === 'src' && el.srcset != el.src)
+                el.srcset = el.src;
         };
 
-        if (permanent)
+        if (persistent)
             (new MutationObserver(do_replacement)).observe(el, {attributeFilter: [attr]});
         do_replacement();
-
-        if (attr === 'src' && el.tagName === 'IMG')
-            el.srcset = el.src;
     },
 
     setTabIcon(src) {
