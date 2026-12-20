@@ -128,7 +128,70 @@ const Utils = {
         const shadowRoot = document.querySelector("cbw-header")?.shadowRoot;
         if (shadowRoot && !shadowRoot.querySelector(`#${this.id_prefix}${id}`))
             shadowRoot.appendChild(style.cloneNode(true));
-    }
+    },
+
+    filterAllDocumentText(search_text, replace_text) {
+        const observedRoots = new WeakSet();
+
+        function replaceTextInNode(node) {
+            const dest = node.nodeValue.replaceAll(search_text, replace_text);
+            if (node.nodeValue != dest)
+                node.nodeValue = dest;
+        }
+
+        function processRoot(root) {
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); // text nodes only
+
+            let node;
+            while (node = walker.nextNode()) {
+                if (!node.parentElement) continue;
+                if (['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT'].includes(node.parentElement.tagName)) continue;
+                replaceTextInNode(node);
+            }
+
+            // observe shadow roots
+            root.querySelectorAll('*').forEach(element => {
+                if (element.shadowRoot)
+                processAndObserveRoot(element.shadowRoot);
+            });
+        }
+
+        function processAndObserveRoot(root) {
+            if (observedRoots.has(root)) return;
+            observedRoots.add(root);
+
+            processRoot(root);
+
+            (new MutationObserver(records => {
+                for (const record of records) {
+                if (record.type === 'characterData')
+                    replaceTextInNode(record.target);
+
+                record.addedNodes.forEach(node => {
+                    if (node.nodeType === Node.TEXT_NODE)
+                        replaceTextInNode(node);
+                    else if (node.nodeType === Node.ELEMENT_NODE) {
+                    processRoot(node);
+
+                    if (node.shadowRoot)
+                        processAndObserveRoot(node.shadowRoot);
+                    }
+                });
+                }
+            })).observe(root, { childList: true, characterData: true, subtree: true });
+        }
+
+        processAndObserveRoot(document.body);
+
+        // override method to catch new shadow roots
+        const originalAttachShadow = Element.prototype.attachShadow;
+        Element.prototype.attachShadow = function (options) {
+            const shadow = originalAttachShadow.call(this, options); // parent
+            if (options.mode === 'open')
+                processAndObserveRoot(shadow);
+            return shadow;
+        };
+    },
 };
 
 const Assets = {
