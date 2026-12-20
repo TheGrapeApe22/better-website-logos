@@ -20,20 +20,20 @@ Utils.setTabIcon(ICON);
 // top left logo
 Utils.applyWhenAvailable(
   'img.gb_nd[role=presentation]',
-  el => el.src = LOGO
+  el => Utils.setAttribute(el, 'src', LOGO)
 );
 
 // big gmail logo on loading screen
 Utils.applyWhenAvailable(
   '#loading > div > div:not(.msg) > img',
-  el => el.src = ICON
+  el => Utils.setAttribute(el, 'src', ICON)
 );
 
 // google workspace logo on the bottom of loading screen
 Utils.applyWhenAvailable(
   '#loading > div > div.msg > img',
   el => {
-    el.src = LOGO;
+    Utils.setAttribute(el, 'src', LOGO);
     el.style.filter = 'brightness(50%)';
   }
 );

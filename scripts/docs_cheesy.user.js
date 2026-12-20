@@ -29,5 +29,5 @@ Utils.applyWhenAvailable('#docs-branding-logo > div > div', oldDiv => {
 
 // fix icon in home page
 const homeIcon = document.querySelector('[aria-label="Docs"] > img');
-Utils.setAttributePermanently(homeIcon, 'src', ICON);
-Utils.setAttributePermanently(homeIcon, 'srcset', '');
+Utils.setAttribute(homeIcon, 'src', ICON);
+Utils.setAttribute(homeIcon, 'srcset', '');

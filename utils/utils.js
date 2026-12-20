@@ -19,10 +19,9 @@ const Utils = {
     async applyWhenAvailable(selector, fn) {
         const el = await this.waitForElement(selector);
         fn(el);
-        el.srcset = el.src;
     },
 
-    setAttributePermanently(el, attr, newValue) {
+    setAttribute(el, attr, newValue, permanent=false) {
         if (!el) return;
         
         const do_replacement = () => {
@@ -30,14 +29,18 @@ const Utils = {
                 el.setAttribute(attr, newValue);
         };
 
-        (new MutationObserver(do_replacement)).observe(el, {attributeFilter: [attr]});
+        if (permanent)
+            (new MutationObserver(do_replacement)).observe(el, {attributeFilter: [attr]});
         do_replacement();
+
+        if (attr === 'src' && el.tagName === 'IMG')
+            el.srcset = el.src;
     },
 
     setTabIcon(src) {
         const icons = document.querySelectorAll('head > link[rel~="icon"]');
         if (icons.length > 0) {
-            icons.forEach(icon => this.setAttributePermanently(icon, 'href', src));
+            icons.forEach(icon => this.setAttribute(icon, 'href', src, true));
         }
         else {
             document.head?.appendChild(Object.assign(document.createElement('link'), {
