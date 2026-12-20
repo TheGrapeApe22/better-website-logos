@@ -11,16 +11,16 @@
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/utils.js
 // ==/UserScript==
 
-const CHEESE = 'https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/HD_beryl.webp';
-const GOOLOGY = 'https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/goology.png';
-const GOOLOGY_DARK = 'https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/goology_dark.png';
+const ICON = Assets.BERYLLIUM;
+const GOOLOGY = Assets.GOOLOGY;
+const GOOLOGY_DARK = Assets.GOOLOGY_DARK;
 
-Utils.setTabIcon(CHEESE);
+Utils.setTabIcon(ICON);
 
 // top left logo
 Utils.replaceIcon(
   document.querySelector('a[data-sgy-sitenav="header-logo"] > svg'),
-  Utils.createIcon(CHEESE, 'schoology_top_left_icon', {width: '32px'})
+  Utils.createIcon(ICON, 'schoology_top_left_icon', {width: '32px'})
 );
 
 // right of top left logo
@@ -40,7 +40,7 @@ Utils.filterText(document.querySelector('head > title'), 'Schoology', 'Goology')
 // google signin stuff
 Utils.applyWhenAvailable(
   '#yDmH0d > c-wiz > main > div.zIgDIc > c-wiz > div > img',
-  el => Utils.replaceIcon(el, Utils.createIcon(CHEESE, 'google_signin_icon'), true)
+  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'google_signin_icon'), true)
 );
 
 for (const selector of ['#headingSubtext > span > button', 'div.dMNVAe']) {

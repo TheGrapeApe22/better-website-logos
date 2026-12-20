@@ -11,7 +11,7 @@
 // ==/UserScript==
 
 // cheese
-const ICON = 'https://assets.streamlinehq.com/image/private/w_512,h_512,ar_1/f_auto/v1/icons/1/cheese-wedge-q0q6qtjkwiiw3et7lmiof.png/cheese-wedge-69k3zsn482n6y8ul49j4s.png';
+const ICON = Assets.CHEESE;
 
 Utils.setTabIcon(ICON);
 

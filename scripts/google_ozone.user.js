@@ -11,7 +11,7 @@
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/utils.js
 // ==/UserScript==
 
-const ICON = 'https://static.wikia.nocookie.net/mindustry-unofficial/images/d/de/Ozone.png/revision/latest';
+const ICON = Assets.OZONE;
 
 Utils.setTabIcon(ICON);
 
