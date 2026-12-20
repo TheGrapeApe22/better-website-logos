@@ -15,7 +15,14 @@ const CHEESE = 'data:image/webp;base64,UklGRjoBAABXRUJQVlA4TC0BAAAvH8AHENegqG0kx
 
 setTabIcon(CHEESE);
 
-applyWhenAvailable(
-  'svg.octicon.octicon-mark-github',
-  el => replaceIcon(el, createIcon(CHEESE, 'github_top_left_icon', {width: '32px'}))
-);
+const selector = '[data-component="IconButton"] > svg.octicon.octicon-mark-github';
+
+applyWhenAvailable(selector, el => {
+  replaceIcon(el, createIcon(CHEESE, 'github_top_left_icon_1', {width: '32px'}))
+
+  // one more time, because github fights back once and only once lol
+  applyWhenAvailable(
+    selector,
+    el => replaceIcon(el, createIcon(CHEESE, 'github_top_left_icon_2', {width: '32px'}))
+  );
+});
