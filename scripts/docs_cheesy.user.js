@@ -33,8 +33,7 @@ Utils.applyWhenAvailable('[aria-label="Docs"] > img', homeIcon => {
 });
 
 // fix little doc icon on each list item
-const s = document.createElement('style');
-s.textContent = `
+Utils.attachStyle(`
   .docs-homescreen-img::before {
     content: "";
     display: inline-block;
@@ -47,5 +46,4 @@ s.textContent = `
   .docs-homescreen-docs-type-2026-24 {
     left: 0px !important;
   }
-`;
-document.head.appendChild(s);
+`, 'docs_inline_cheeses');
