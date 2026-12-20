@@ -31,3 +31,21 @@ Utils.applyWhenAvailable('#docs-branding-logo > div > div', oldDiv => {
 Utils.applyWhenAvailable('[aria-label="Docs"] > img', homeIcon => {
   Utils.setAttribute(homeIcon, 'src', ICON, true);
 });
+
+// fix little doc icon on each list item
+const s = document.createElement('style');
+s.textContent = `
+  .docs-homescreen-img::before {
+    content: "";
+    display: inline-block;
+    background-image: url(${ICON});
+    background-size: cover;
+    width: 20px;
+    height: 20px;
+  }
+
+  .docs-homescreen-docs-type-2026-24 {
+    left: 0px !important;
+  }
+`;
+document.head.appendChild(s);
