@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name        shitboard
+// @name        collegeboard
 // @namespace   better_website_logos
 // @tag         better_website_logos
 // @icon        https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/poop_emoji.png

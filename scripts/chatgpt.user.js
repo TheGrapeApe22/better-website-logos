@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name        chatgpt_silicon
+// @name        chatgpt
 // @namespace   better_website_logos
 // @tag         better_website_logos
 // @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/3/39/Silicon.png

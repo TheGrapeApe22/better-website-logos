@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name        youtube_arkycite
+// @name        youtube
 // @namespace   better_website_logos
 // @tag         better_website_logos
 // @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/6/61/Arkycite.png

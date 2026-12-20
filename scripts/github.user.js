@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name        github_tungsten
+// @name        github
 // @namespace   better_website_logos
 // @tag         better_website_logos
 // @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/a/a3/Tungsten.png

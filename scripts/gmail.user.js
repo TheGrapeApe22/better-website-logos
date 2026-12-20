@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name        gmail_grapes
+// @name        gmail
 // @namespace   better_website_logos
 // @tag         better_website_logos
 // @icon        https://assets.streamlinehq.com/image/private/w_512,h_512,ar_1/f_auto/v1/icons/2/grapes-r90n8vc4mxdmxua53ax34.png/grapes-tdoq6u9a0eoh7wvcoeqk9u.png

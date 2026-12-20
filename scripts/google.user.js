@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name        google_ozone
+// @name        google
 // @namespace   better_website_logos
 // @tag         better_website_logos
 // @icon        https://static.wikia.nocookie.net/mindustry-unofficial/images/d/de/Ozone.png/revision/latest
