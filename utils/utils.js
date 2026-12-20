@@ -79,14 +79,18 @@ const Utils = {
         container.appendChild(newIcon);
     },
 
-    replaceIcon(oldIcon, newIcon, matchOldSize = false) {
+    replaceIcon(oldIcon, newIcon, {matchOldWidth=false, matchOldHeight=false}) {
         if (document.querySelector(`#${newIcon.id}`)) return; // success
         if (!oldIcon) return; // failure
 
-        if (matchOldSize) {
-            newIcon.style.maxHeight = `${oldIcon.clientHeight}px`;
+        if (matchOldWidth) {
             newIcon.style.maxWidth = `${oldIcon.clientWidth}px`;
             newIcon.style.width = `${oldIcon.clientWidth}px`;
+        }
+
+        if (matchOldHeight) {
+            newIcon.style.maxHeight = `${oldIcon.clientHeight}px`;
+            newIcon.style.height = `${oldIcon.clientHeight}px`;
         }
 
         oldIcon.parentElement.prepend(newIcon);

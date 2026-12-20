@@ -17,7 +17,7 @@ Utils.setTabIcon(ICON);
 
 Utils.applyWhenAvailable(
   '.a19L2.TrZEUc',
-  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'google_login_icon'), true)
+  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'google_login_icon'), {matchOldWidth: true})
 );
 
 for (const selector of ['.WHUyzc', '[jsname="VdSJob"] > span']) {
@@ -25,3 +25,8 @@ for (const selector of ['.WHUyzc', '[jsname="VdSJob"] > span']) {
     selector, el => Utils.filterText(el, 'Google', 'Ozone', true)
   );
 }
+
+Utils.applyWhenAvailable(
+  'svg[aria-label="Google"]',
+  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'google_logo', {transform: 'translateY(-10px)'}), {matchOldWidth: true})
+);
