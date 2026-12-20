@@ -12,22 +12,28 @@
 // ==/UserScript==
 
 const CHEESE = 'https://assets.streamlinehq.com/image/private/w_512,h_512,ar_1/f_auto/v1/icons/2/grapes-r90n8vc4mxdmxua53ax34.png/grapes-tdoq6u9a0eoh7wvcoeqk9u.png';
-// const THORIUM = "https://static.wikia.nocookie.net/mindustry-unofficial/images/4/48/Thorium.png";
 const GRMAIL = 'https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/assets/icons/grmail.png';
 const SELECTOR = 'img.gb_nd[role=presentation]';
 
 setTabIcon(CHEESE);
 
-// repeat((() => {
-//   const logo = document.querySelector(SELECTOR);
-//   if (logo)
-//     Object.assign(logo, { src: GRMAIL, srcset: '' });
-// }));
-
+// top left logo
 applyWhenAvailable(
   'img.gb_nd[role=presentation]',
+  el => el.src = GRMAIL
+);
+
+// big gmail logo on loading screen
+applyWhenAvailable(
+  '#loading > div > div:not(.msg) > img',
+  el => el.src = CHEESE
+);
+
+// google workspace logo on the bottom of loading screen
+applyWhenAvailable(
+  '#loading > div > div.msg > img',
   el => {
-    setAttributePermanently(el, 'src', GRMAIL);
-    setAttributePermanently(el, 'srcset', '');
+    el.src = GRMAIL;
+    el.style.filter = 'brightness(50%)';
   }
 );

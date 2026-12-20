@@ -16,7 +16,9 @@ function waitForElement(selector) {
 }
 
 async function applyWhenAvailable(selector, fn) {
-    fn(await waitForElement(selector));
+    const el = await waitForElement(selector);
+    fn(el);
+    el.srcset = el.src;
 }
 
 function setAttributePermanently(el, attr, newValue) {
