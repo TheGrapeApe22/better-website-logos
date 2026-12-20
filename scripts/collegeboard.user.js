@@ -11,7 +11,7 @@
 // ==/UserScript==
 
 const ICON = Assets.POOP;
-const COLLEGEBOARD_LOGO = Assets.SHITBOARD;
+const COLLEGEBOARD_LOGO = Assets.CHEESEBOARD;
 const AP_CLASSROOM = Assets.SHIT_CLASSROOM;
 const MATCH_WORDS = /AP|Advanced Placement|SAT|(?i:College)|(?i:Career)/g;
 const REPLACE_WORD = 'Shit';
@@ -22,7 +22,7 @@ Utils.setTabIcon(ICON);
 Utils.attachStyle(`
   .org-icon::before {
     content: '' !important;
-    background: url('${ICON}') center center / cover no-repeat !important;
+    background: url('${ICON}') center center / 100% auto no-repeat !important;
     display: block;
     width: 100%;
     height: 100%;
@@ -65,9 +65,13 @@ Utils.attachStyle(`
 
 // top left collegeboard logo
 Utils.attachStyle(`
-  .cbw-widget .cbw-logo.cbw-cb::before {
-    content: url(${COLLEGEBOARD_LOGO});
-    transform: scale(.4) translate(-150px, -20px);
+  cbw-widget .cbw-logo.cbw-cb::before {
+    content: '';
+    background: url('${COLLEGEBOARD_LOGO}') center center / 90% auto no-repeat !important;
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: static !important;
   }
 `, 'all_collegeboard');
 
@@ -82,7 +86,7 @@ Utils.applyWhenAvailable(
     const is_black = element.classList.contains('fill-black');
     Utils.replaceIcon(
       element,
-      Utils.createIcon(AP_CLASSROOM, {height: '20px', filter: `brightness(${is_black ? 0 : 100}%)`}, 'ap_classroom')
+      Utils.createIcon(AP_CLASSROOM, 'ap_classroom_logo', {height: '20px', filter: `brightness(${is_black ? 0 : 100}%)`})
     );
   }
 );
