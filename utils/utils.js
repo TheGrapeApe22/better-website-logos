@@ -79,7 +79,7 @@ const Utils = {
         container.appendChild(newIcon);
     },
 
-    replaceIcon(oldIcon, newIcon, {matchOldWidth=false, matchOldHeight=false}) {
+    replaceIcon(oldIcon, newIcon, {matchOldWidth=false, matchOldHeight=false}={}) {
         if (document.querySelector(`#${newIcon.id}`)) return; // success
         if (!oldIcon) return; // failure
 

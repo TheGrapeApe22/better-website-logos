@@ -13,8 +13,12 @@
 
 const ICON = Assets.OZONE;
 const LOGO = Assets.GOOGLE_CHEESE;
+const GOOGLE_SUBSTITUTE = 'Cheese';
 
 Utils.setTabIcon(ICON);
+
+// tab title
+Utils.filterText(document.querySelector('head > title'), 'Google', GOOGLE_SUBSTITUTE);
 
 // login stuff
 Utils.applyWhenAvailable(
@@ -23,7 +27,7 @@ Utils.applyWhenAvailable(
 );
 for (const selector of ['.WHUyzc', '[jsname="VdSJob"] > span']) {
   Utils.applyWhenAvailable(
-    selector, el => Utils.filterText(el, 'Google', 'Ozone', true)
+    selector, el => Utils.filterText(el, 'Google', GOOGLE_SUBSTITUTE, true)
   );
 }
 
