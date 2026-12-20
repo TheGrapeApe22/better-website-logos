@@ -14,6 +14,7 @@
 const ICON = Assets.BERYLLIUM;
 const GOOLOGY = Assets.GOOLOGY;
 const GOOLOGY_DARK = Assets.GOOLOGY_DARK;
+const SCHOOLOGY_SUBSTITUTE = 'Goology';
 
 Utils.setTabIcon(ICON);
 
@@ -23,19 +24,19 @@ Utils.replaceIcon(
   Utils.createIcon(ICON, 'schoology_top_left_icon', {width: '32px'})
 );
 
-// right of top left logo
-// document.documentElement.style.setProperty('--background-url', `url(${GOOLOGY})`);
+// right of top left logo, if extension enabled
 const setGoologyPro = () => document.documentElement.style.setProperty('--background-url', `url(${GOOLOGY})`);
 (new MutationObserver(setGoologyPro)).observe(document.documentElement, {attributeFilter: ['style']});
 setGoologyPro();
 
+// if not extension
 Utils.applyWhenAvailable(
   '[data-sgy-sitenav="custom-header-logo"] > img',
   el => Utils.replaceIcon(el, Utils.createIcon(GOOLOGY_DARK, 'goology_top_left_logo', {height: '30px'}))
 );
 
 // tab title
-Utils.filterText(document.querySelector('head > title'), 'Schoology', 'Goology');
+Utils.filterText(document.querySelector('head > title'), 'Schoology', SCHOOLOGY_SUBSTITUTE);
 
 // google signin stuff
 Utils.applyWhenAvailable(
@@ -44,5 +45,5 @@ Utils.applyWhenAvailable(
 );
 
 for (const selector of ['#headingSubtext > span > button', 'div.dMNVAe']) {
-  Utils.filterText(document.querySelector(selector), 'Schoology', 'Cheese');
+  Utils.filterText(document.querySelector(selector), 'Schoology', SCHOOLOGY_SUBSTITUTE);
 }
