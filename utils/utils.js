@@ -205,7 +205,7 @@ const Utils = {
     getPseudoElementString(image, scale=1) {
         return `
             content: '' !important;
-            background: url('${image}') center center / {scale * 100}% auto no-repeat !important;
+            background: url('${image}') center center / ${scale * 100}% auto no-repeat !important;
             display: block;
             width: 100%;
             height: 100%;
