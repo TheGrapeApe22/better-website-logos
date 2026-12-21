@@ -2,7 +2,7 @@
 // @name        docs
 // @namespace   better_website_logos
 // @tag         better_website_logos
-// @icon        https://assets.streamlinehq.com/image/private/w_512,h_512,ar_1/f_auto/v1/icons/1/cheese-wedge-q0q6qtjkwiiw3et7lmiof.png/cheese-wedge-69k3zsn482n6y8ul49j4s.png
+// @icon        https://assets.streamlinehq.com/image/private/w_512,h_512,ar_1/f_auto/v1  /1/cheese-wedge-q0q6qtjkwiiw3et7lmiof.png/cheese-wedge-69k3zsn482n6y8ul49j4s.png
 // @author      https://github.com/TheGrapeApe22
 
 // @match       *://docs.google.com/*
@@ -35,12 +35,9 @@ Utils.applyWhenAvailable('[aria-label="Docs"] > img', homeIcon => {
 // fix little doc icon on each list item
 Utils.attachStyle(`
   .docs-homescreen-img::before {
-    content: "";
-    display: inline-block;
-    background-image: url(${ICON});
-    background-size: cover;
-    width: 20px;
-    height: 20px;
+    ${Utils.getPseudoElementString({image: ICON})}
+    width: 20px !important;
+    height: 20px !important;
   }
 
   .docs-homescreen-docs-type-2026-24 {

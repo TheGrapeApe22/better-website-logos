@@ -34,8 +34,9 @@ Utils.attachStyle(
 
 // the big central acorn in blue circle on login
 Utils.attachStyle(`
-  #okta-sign-in.auth-container h2.okta-form-title:after .okta-form-title.o-form-head::after {
-    ${Utils.getPseudoElementString({image: ICON, scale: 0.9, useExistingBg: true})}
+  #okta-sign-in.auth-container h2.okta-form-title:after .okta-form-title.o-form-head::after { content: '' !important; }
+  #okta-sign-in.auth-container h2.okta-form-title::before, #okta-sign-in.auth-container h3.okta-form-title::before {
+    ${Utils.getPseudoElementString({image: ICON, scale: 0.9, overridePositioning: false})}
   }
 `, 'big_login');
 

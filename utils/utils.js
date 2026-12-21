@@ -202,17 +202,17 @@ const Utils = {
         };
     },
 
-    getPseudoElementString({image, scale=1, useExistingBg = false}) {
-        const str = `
+    getPseudoElementString({image, scale=1, overridePositioning = true}) {
+        let str = `
             content: '' !important;
             background-image: url('${image}') !important;
             background-position: center center !important;
             background-size: ${scale * 100}% auto !important;
             background-repeat: no-repeat !important;
+            display: block !important;
         `;
-        if (!useExistingBg)
+        if (overridePositioning)
             str += `
-                display: block !important;
                 position: static !important;
                 width: 100% !important;
                 height: 100% !important;
