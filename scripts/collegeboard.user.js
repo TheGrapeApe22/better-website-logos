@@ -71,7 +71,7 @@ Utils.attachStyle(`
 
 // top left collegeboard logo
 Utils.attachStyle(`
-  cbw-widget .cbw-logo.cbw-cb::before {
+  .cbw-widget .cbw-logo.cbw-cb::before {
     content: '';
     background: url('${COLLEGEBOARD_LOGO}') center center / 90% auto no-repeat !important;
     display: block;
@@ -85,7 +85,7 @@ Utils.attachStyle(`
 Utils.filterText(document.querySelector('head > title'), MATCH_WORDS, REPLACE_WORD);
 
 
-// ap classroom text part of logo
+// top left text part of logo, https://apclassroom.collegeboard.org
 Utils.applyWhenAvailable(
   '[data-test-id="apc"]',
   (element) => {
@@ -94,18 +94,15 @@ Utils.applyWhenAvailable(
       element,
       Utils.createIcon(AP_CLASSROOM, 'ap_classroom_logo', {height: '20px', filter: `brightness(${is_black ? 0 : 100}%)`})
     );
-  }
+  },
+  true
 );
 
 // top left acorn, https://apclassroom.collegeboard.org
 Utils.applyWhenAvailable(
   ':has(> #desc_logo)',
-  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'acorn_ap_classroom', {height: '25px', paddingRight: '1rem'}))
-);
-// i forgot what this was
-Utils.applyWhenAvailable(
-  '[data-test-id="logo"]',
-  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'idk', {height: '30px'}))
+  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'acorn_ap_classroom', {height: '25px', paddingRight: '1rem'})),
+  true
 );
 
 Utils.filterAllDocumentText(MATCH_WORDS, REPLACE_WORD);
