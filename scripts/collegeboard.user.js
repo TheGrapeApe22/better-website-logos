@@ -14,72 +14,49 @@ const ICON = Assets.CHEESE;
 const COLLEGEBOARD_LOGO = Assets.CHEESEBOARD;
 const AP_CLASSROOM = Assets.CHEESE_CLASSROOM;
 const REPLACE_WORD = 'Cheese';
+const AP_ONLY = Assets.CHEESE_ONLY_CB;
 
 // const ICON = Assets.SHIT;
 // const COLLEGEBOARD_LOGO = Assets.SHITBOARD;
 // const AP_CLASSROOM = Assets.SHIT_CLASSROOM;
 // const REPLACE_WORD = 'Shit';
+// const AP_ONLY = Assets.SHIT_ONLY_CB;
 
 const MATCH_WORDS = /AP|Advanced Placement|SAT|(?i:College)|(?i:Career)/g;
 
 Utils.setTabIcon(ICON);
 
 // the three cards on the homepage
-Utils.attachStyle(`
-  .org-icon::before {
-    content: '' !important;
-    background: url('${ICON}') center center / 100% auto no-repeat !important;
-    display: block;
-    width: 100%;
-    height: 100%;
-    transform: scale(0.5);
-    position: static !important;
-  }
-  `, 'homepage_cards');
+Utils.attachStyle(
+  `.org-icon::before { ${Utils.getPseudoElementString({image: ICON, scale: 0.5})} }`,
+  'homepage_cards'
+);
 
 // the big central acorn in blue circle on login
 Utils.attachStyle(`
-  .okta-form-title.o-form-head::after {
-    content: "💩" !important;
-    font-size: 40px !important;
-  }
-  #okta-sign-in.auth-container h2.okta-form-title:after {
-    content: '💩' !important;
+  #okta-sign-in.auth-container h2.okta-form-title:after .okta-form-title.o-form-head::after {
+    ${Utils.getPseudoElementString({image: ICON, scale: 0.7, insertOtherBackground: ', #e60000'})}
   }
 `, 'big_login');
 
 // ap.collegeboard.org, the acorn logo
-Utils.attachStyle(`
-  .cbw-widget .cbw-logo.cbw-acorn::before {
-    content: '💩' !important;
-    font-size: 30px !important;
-    margin: -3px 0px 0px 3px;
-  }
-`, 'ap_acorn');
+Utils.attachStyle(
+  `.cbw-widget .cbw-logo.cbw-acorn::before { ${Utils.getPseudoElementString({image: ICON, scale: 0.7})} }`,
+  'ap_acorn'
+);
 
 
 // ap.collegeboard.org, the blue AP logo to the right of the acorn
 Utils.attachStyle(`
-  .cbw-widget .cbw-logo.cbw-ap::before {
-    content: url(${AP_CLASSROOM});
-    position: absolute !important;
-    transform: scale(.15) !important;
-    transform-origin: top left;
-    margin: .2rem;
-  }
-`, 'ap_blue_logo');
+  .cbw-widget .cbw-logo.cbw-ap::before { ${Utils.getPseudoElementString({image: AP_ONLY, scale: 0.9})} }`,
+  'ap_blue_logo'
+);
 
 // top left collegeboard logo
-Utils.attachStyle(`
-  .cbw-widget .cbw-logo.cbw-cb::before {
-    content: '';
-    background: url('${COLLEGEBOARD_LOGO}') center center / 90% auto no-repeat !important;
-    display: block;
-    width: 100%;
-    height: 100%;
-    position: static !important;
-  }
-`, 'all_collegeboard');
+Utils.attachStyle(
+  `.cbw-widget .cbw-logo.cbw-cb::before { ${Utils.getPseudoElementString({image: COLLEGEBOARD_LOGO, scale: 0.9})} }`,
+  'all_collegeboard'
+);
 
 // title
 Utils.filterText(document.querySelector('head > title'), MATCH_WORDS, REPLACE_WORD);

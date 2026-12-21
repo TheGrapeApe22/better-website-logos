@@ -202,14 +202,14 @@ const Utils = {
         };
     },
 
-    getPseudoElementString(image, scale=1) {
+    getPseudoElementString({image, scale=1, insertOtherBackground=''}) {
         return `
             content: '' !important;
-            background: url('${image}') center center / ${scale * 100}% auto no-repeat !important;
-            display: block;
-            width: 100%;
-            height: 100%;
+            background: url('${image}') center center / ${scale * 100}% auto no-repeat${insertOtherBackground} !important;
+            display: block !important;
             position: static !important;
+            width: 100% !important;
+            height: 100% !important;
         `;
     },
 };
