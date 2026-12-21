@@ -16,7 +16,7 @@ const AP_CLASSROOM = Assets.CHEESE_CLASSROOM;
 const REPLACE_WORD = 'Cheese';
 const AP_ONLY = Assets.CHEESE_ONLY_CB;
 
-// const ICON = Assets.SHIT;
+// const ICON = Assets.POOP;
 // const COLLEGEBOARD_LOGO = Assets.SHITBOARD;
 // const AP_CLASSROOM = Assets.SHIT_CLASSROOM;
 // const REPLACE_WORD = 'Shit';

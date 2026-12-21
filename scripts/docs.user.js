@@ -28,14 +28,14 @@ Utils.applyWhenAvailable('#docs-branding-logo > div > div', oldDiv => {
 });
 
 // fix icon in home page
-Utils.applyWhenAvailable('[aria-label="Docs"] > img', homeIcon => {
+Utils.applyWhenAvailable('[aria-label="Docs"] > img, [aria-label="Slides"] > img', homeIcon => {
   Utils.setAttribute(homeIcon, 'src', ICON, true);
 });
 
 // fix little doc icon on each list item
 Utils.attachStyle(`
   .docs-homescreen-img::before {
-    ${Utils.getPseudoElementString({image: ICON})}
+    ${Utils.getBgImageString({image: ICON})}
     width: 20px !important;
     height: 20px !important;
   }
