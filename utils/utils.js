@@ -134,9 +134,29 @@ const Utils = {
             document.head.appendChild(style.cloneNode(true));
 
         // weird collegeboard thing
-        const shadowRoot = document.querySelector("cbw-header")?.shadowRoot;
-        if (shadowRoot && !shadowRoot.querySelector(`#${fullId}`))
-            shadowRoot.appendChild(style.cloneNode(true));
+        this.applyWhenAvailable("cbw-header", el => {
+            const shadowRoot = el.shadowRoot;
+            if (shadowRoot && !shadowRoot.querySelector(`#${fullId}`))
+                shadowRoot.appendChild(style.cloneNode(true));
+        });
+    },
+
+    getBgImageString({image, scale=1, overridePositioning = true}) {
+        let str = `
+            content: '' !important;
+            background-image: url('${image}') !important;
+            background-position: center center !important;
+            background-size: ${scale * 100}% auto !important;
+            background-repeat: no-repeat !important;
+            display: block !important;
+        `;
+        if (overridePositioning)
+            str += `
+                position: static !important;
+                width: 100% !important;
+                height: 100% !important;
+            `;
+        return str;
     },
 
     filterAllDocumentText(search_text, replace_text) {
@@ -200,24 +220,6 @@ const Utils = {
                 processAndObserveRoot(shadow);
             return shadow;
         };
-    },
-
-    getBgImageString({image, scale=1, overridePositioning = true}) {
-        let str = `
-            content: '' !important;
-            background-image: url('${image}') !important;
-            background-position: center center !important;
-            background-size: ${scale * 100}% auto !important;
-            background-repeat: no-repeat !important;
-            display: block !important;
-        `;
-        if (overridePositioning)
-            str += `
-                position: static !important;
-                width: 100% !important;
-                height: 100% !important;
-            `;
-        return str;
     },
 };
 
