@@ -41,7 +41,7 @@ Utils.filterText(document.querySelector('head > title'), 'Schoology', SCHOOLOGY_
 // google signin stuff
 Utils.applyWhenAvailable(
   '#yDmH0d > c-wiz > main > div.zIgDIc > c-wiz > div > img',
-  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'google_signin_icon'), {matchOldWidth: true})
+  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'google_signin_icon'), {matchOldWidth: true, matchOldHeight: true})
 );
 
 for (const selector of ['#headingSubtext > span > button', 'div.dMNVAe']) {
