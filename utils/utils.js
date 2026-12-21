@@ -202,15 +202,22 @@ const Utils = {
         };
     },
 
-    getPseudoElementString({image, scale=1, insertOtherBackground=''}) {
-        return `
+    getPseudoElementString({image, scale=1, useExistingBg = false}) {
+        const str = `
             content: '' !important;
-            background: url('${image}') center center / ${scale * 100}% auto no-repeat${insertOtherBackground} !important;
-            display: block !important;
-            position: static !important;
-            width: 100% !important;
-            height: 100% !important;
+            background-image: url('${image}') !important;
+            background-position: center center !important;
+            background-size: ${scale * 100}% auto !important;
+            background-repeat: no-repeat !important;
         `;
+        if (!useExistingBg)
+            str += `
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                height: 100% !important;
+            `;
+        return str;
     },
 };
 
