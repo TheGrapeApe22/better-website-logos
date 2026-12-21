@@ -202,7 +202,7 @@ const Utils = {
         };
     },
 
-    getPseudoElementString({image, scale=1, overridePositioning = true}) {
+    getBgImageString({image, scale=1, overridePositioning = true}) {
         let str = `
             content: '' !important;
             background-image: url('${image}') !important;

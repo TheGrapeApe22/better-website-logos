@@ -28,34 +28,34 @@ Utils.setTabIcon(ICON);
 
 // the three cards on the homepage
 Utils.attachStyle(
-  `.org-icon::before { ${Utils.getPseudoElementString({image: ICON, scale: 0.5})} }`,
+  `.org-icon::before { ${Utils.getBgImageString({image: ICON, scale: 0.5})} }`,
   'homepage_cards'
 );
 
 // the big central acorn in blue circle on login
 Utils.attachStyle(`
-  #okta-sign-in.auth-container h2.okta-form-title:after .okta-form-title.o-form-head::after { content: '' !important; }
+  #okta-sign-in.auth-container h2.okta-form-title::after, #okta-sign-in.auth-container h3.okta-form-title::after { content: '' !important; }
   #okta-sign-in.auth-container h2.okta-form-title::before, #okta-sign-in.auth-container h3.okta-form-title::before {
-    ${Utils.getPseudoElementString({image: ICON, scale: 0.9, overridePositioning: false})}
+    ${Utils.getBgImageString({image: ICON, scale: 0.6, overridePositioning: false})}
   }
 `, 'big_login');
 
 // ap.collegeboard.org, the acorn logo
 Utils.attachStyle(
-  `.cbw-widget .cbw-logo.cbw-acorn::before { ${Utils.getPseudoElementString({image: ICON, scale: 0.7})} }`,
+  `.cbw-widget .cbw-logo.cbw-acorn::before { ${Utils.getBgImageString({image: ICON, scale: 0.7})} }`,
   'ap_acorn'
 );
 
 
 // ap.collegeboard.org, the blue AP logo to the right of the acorn
 Utils.attachStyle(`
-  .cbw-widget .cbw-logo.cbw-ap::before { ${Utils.getPseudoElementString({image: AP_ONLY, scale: 0.9})} }`,
+  .cbw-widget .cbw-logo.cbw-ap::before { ${Utils.getBgImageString({image: AP_ONLY, scale: 0.9})} }`,
   'ap_blue_logo'
 );
 
 // top left collegeboard logo
 Utils.attachStyle(
-  `.cbw-widget .cbw-logo.cbw-cb::before { ${Utils.getPseudoElementString({image: COLLEGEBOARD_LOGO, scale: 0.9})} }`,
+  `.cbw-widget .cbw-logo.cbw-cb::before { ${Utils.getBgImageString({image: COLLEGEBOARD_LOGO, scale: 0.9})} }`,
   'all_collegeboard'
 );
 
