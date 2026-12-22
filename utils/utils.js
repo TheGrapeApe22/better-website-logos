@@ -1,33 +1,42 @@
 const Utils = {
     id_prefix: 'new_cheese_',
-    waitForElement(selector) {
-        return new Promise(resolve => {
-            const el = document.querySelector(selector);
-            if (el) return resolve(el);
+    // waitForElement(selector) {
+    //     return new Promise(resolve => {
+    //         const el = document.querySelector(selector);
+    //         if (el) return resolve(el);
 
-            const observer = new MutationObserver(() => {
-                const el = document.querySelector(selector);
-                if (el) {
-                    observer.disconnect();
-                    resolve(el);
-                }
+    //         const observer = new MutationObserver(() => {
+    //             const el = document.querySelector(selector);
+    //             if (el) {
+    //                 observer.disconnect();
+    //                 resolve(el);
+    //             }
+    //         });
+
+    //         observer.observe(document.documentElement, {childList: true, subtree: true});
+    //     });
+    // },
+
+    applyWhenAvailable(selector, fn, persistent = false) {
+        const seen = new WeakSet();
+        let seenOnce = false;
+
+        const scan = () => {
+            document.querySelectorAll(selector).forEach(el => {
+                if (seen.has(el)) return;
+
+                seen.add(el);
+                seenOnce = true;
+                fn(el);
             });
+        };
 
-            observer.observe(document.documentElement, {childList: true, subtree: true});
-        });
-    },
+        scan();
 
-    async applyWhenAvailable(selector, fn, persistent=false, depth=0) {
-        const el = await this.waitForElement(selector);
-        fn(el);
-        
-        if (persistent) {
-            if (depth > 100) {
-                console.log(`recursion depth reached for selector "${selector}"`);
-                return;
-            }
-            this.applyWhenAvailable(selector, fn, true, depth + 1);
-        }
+        new MutationObserver(() => {
+            if (!persistent && seenOnce) this.disconnect();
+            scan();
+        }).observe(document.documentElement, { childList: true, subtree: true, attributes: true });
     },
 
     setAttribute(el, attr, newValue, persistent=false) {
