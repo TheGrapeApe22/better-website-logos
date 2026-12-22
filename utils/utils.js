@@ -1,5 +1,5 @@
 const Utils = {
-    id_prefix: 'cheese_',
+    id_prefix: 'cheese',
 
     applyWhenAvailable(selector, fn, { persistent=false }={}) {
         const seen = new WeakSet();
@@ -17,10 +17,11 @@ const Utils = {
 
         scan();
 
-        new MutationObserver(() => {
-            if (!persistent && seenOnce) this.disconnect();
+        const observer = new MutationObserver(() => {
+            if (!persistent && seenOnce) observer.disconnect();
             scan();
-        }).observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+        });
+        observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
     },
 
     setAttribute(el, attr, newValue, {persistent=false}={}) {
@@ -119,9 +120,10 @@ const Utils = {
     },
 
     attachStyle(cssString, id) {
-        const fullId = `${this.id_prefix}style_${id}`;
+        const fullId = `${this.id_prefix}_style_${id}`;
         const style = document.createElement('style');
         style.id = fullId;
+        style.className = this.id_prefix;
         style.textContent = cssString;
         if (!document.querySelector(`#${fullId}`))
             document.head.appendChild(style.cloneNode(true));
