@@ -10,7 +10,6 @@
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/utils.js
 // ==/UserScript==
 
-// tungsten from mindustry
 const ICON = Assets.TUNGSTEN;
 
 Utils.setTabIcon(ICON);
@@ -19,6 +18,6 @@ const selector = '[data-component="IconButton"] > svg.octicon.octicon-mark-githu
 
 Utils.applyWhenAvailable(
   selector,
-  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'github_top_left_icon_1', {width: '32px'})),
-  true
+  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'github_top_left_icon'), { matchOldWidth: true }),
+  { persistent: true }
 );

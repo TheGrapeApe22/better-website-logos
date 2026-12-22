@@ -10,7 +10,6 @@
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/utils.js
 // ==/UserScript==
 
-// silicon from mindustry
 const ICON = Assets.SILICON;
 
 Utils.setTabIcon(ICON);

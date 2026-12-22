@@ -26,13 +26,13 @@ const MATCH_WORDS = /AP|Advanced Placement|SAT|(?i:College)|(?i:Career)/g;
 
 Utils.setTabIcon(ICON);
 
-// the three cards on the homepage
+// www.collegeboard.org: the three cards
 Utils.attachStyle(
   `.org-icon::before { ${Utils.getBgImageString({image: ICON, scale: 0.5})} }`,
   'homepage_cards'
 );
 
-// the big central acorn in blue circle on login
+// login page: big central acorn in blue circle on
 Utils.attachStyle(`
   #okta-sign-in.auth-container h2.okta-form-title::after, #okta-sign-in.auth-container h3.okta-form-title::after { content: '' !important; }
   #okta-sign-in.auth-container h2.okta-form-title::before, #okta-sign-in.auth-container h3.okta-form-title::before {
@@ -40,20 +40,18 @@ Utils.attachStyle(`
   }
 `, 'big_login');
 
-// ap.collegeboard.org, the acorn logo
+// ap.collegeboard.org: acorn icon
 Utils.attachStyle(
   `.cbw-widget .cbw-logo.cbw-acorn::before { ${Utils.getBgImageString({image: ICON, scale: 0.7})} }`,
   'ap_acorn'
 );
-
-
-// ap.collegeboard.org, the blue AP logo to the right of the acorn
+// ap.collegeboard.org: the blue AP logo to the right of the acorn
 Utils.attachStyle(`
   .cbw-widget .cbw-logo.cbw-ap::before { ${Utils.getBgImageString({image: AP_ONLY, scale: 0.9})} }`,
   'ap_blue_logo'
 );
 
-// top left collegeboard logo
+// collegeboard logo
 Utils.attachStyle(
   `.cbw-widget .cbw-logo.cbw-cb::before { ${Utils.getBgImageString({image: COLLEGEBOARD_LOGO, scale: 0.9})} }`,
   'all_collegeboard'
@@ -66,21 +64,20 @@ Utils.filterText(document.querySelector('head > title'), MATCH_WORDS, REPLACE_WO
 // top left text part of logo, https://apclassroom.collegeboard.org
 Utils.applyWhenAvailable(
   '[data-test-id="apc"]',
-  (element) => {
-    const is_black = element.classList.contains('fill-black');
-    Utils.replaceIcon(
-      element,
-      Utils.createIcon(AP_CLASSROOM, 'ap_classroom_logo', {height: '20px', filter: `brightness(${is_black ? 0 : 100}%)`})
-    );
-  },
-  true
+  el => Utils.replaceIcon(
+    el,
+    Utils.createIcon(AP_CLASSROOM, 'logo_ap_classroom', { filter: `brightness(${el.classList.contains('fill-black') ? 0 : 100}%)` }),
+    { matchOldHeight: true }
+  ),
+  { persistent: true }
 );
 
 // top left acorn, https://apclassroom.collegeboard.org
 Utils.applyWhenAvailable(
   ':has(> #desc_logo)',
-  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'acorn_ap_classroom', {height: '25px', paddingRight: '1rem'})),
-  true
+  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'acorn_ap_classroom', { paddingRight: '1rem' })),
+  { matchOldWidth: true },
+  { persistent: true }
 );
 
 Utils.filterAllDocumentText(MATCH_WORDS, REPLACE_WORD);

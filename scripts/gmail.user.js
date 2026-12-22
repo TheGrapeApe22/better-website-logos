@@ -10,9 +10,7 @@
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/utils.js
 // ==/UserScript==
 
-// grapes emoji
 const ICON = Assets.GRAPES;
-// grmail icon
 const LOGO = Assets.GRMAIL;
 
 Utils.setTabIcon(ICON);

@@ -10,7 +10,6 @@
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/utils.js
 // ==/UserScript==
 
-// hydrogen from mindustry
 const ICON = Assets.HYDROGEN;
 
 // tab icon
@@ -19,11 +18,11 @@ Utils.setTabIcon(ICON);
 // top left icon
 Utils.applyWhenAvailable(
   'div.childWrapper_JJ-hgR > svg',
-  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'top_left_icon', {height: '26px'}))
+  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'top_left_icon'), { matchOldHeight: true }),
 );
 
 // tab title
 Utils.applyWhenAvailable(
   'head > title',
-  el => Utils.filterText(el, "Discord", "Hydrogen", true)
+  el => Utils.filterText(el, "Discord", "Hydrogen", { persistent: true })
 );

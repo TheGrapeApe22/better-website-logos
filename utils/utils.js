@@ -1,23 +1,7 @@
 const Utils = {
-    id_prefix: 'new_cheese_',
-    // waitForElement(selector) {
-    //     return new Promise(resolve => {
-    //         const el = document.querySelector(selector);
-    //         if (el) return resolve(el);
+    id_prefix: 'cheese_',
 
-    //         const observer = new MutationObserver(() => {
-    //             const el = document.querySelector(selector);
-    //             if (el) {
-    //                 observer.disconnect();
-    //                 resolve(el);
-    //             }
-    //         });
-
-    //         observer.observe(document.documentElement, {childList: true, subtree: true});
-    //     });
-    // },
-
-    applyWhenAvailable(selector, fn, persistent = false) {
+    applyWhenAvailable(selector, fn, { persistent=false }={}) {
         const seen = new WeakSet();
         let seenOnce = false;
 
@@ -39,7 +23,7 @@ const Utils = {
         }).observe(document.documentElement, { childList: true, subtree: true, attributes: true });
     },
 
-    setAttribute(el, attr, newValue, persistent=false) {
+    setAttribute(el, attr, newValue, {persistent=false}={}) {
         if (!el) return;
         
         const do_replacement = () => {
@@ -57,24 +41,27 @@ const Utils = {
     },
 
     setTabIcon(src) {
-        const icons = document.querySelectorAll('head > link[rel~="icon"]');
-        if (icons.length > 0) {
-            icons.forEach(icon => this.setAttribute(icon, 'href', src, true));
+        if (document.querySelector('head > link[rel~="icon"]')) {
+            this.applyWhenAvailable(
+                'head > link[rel~="icon"]',
+                el => this.setAttribute(el, 'href', src, { persistent: true }),
+                { persistent: true }
+            );
         }
         else {
             document.head?.appendChild(Object.assign(document.createElement('link'), {
                 rel: 'icon',
                 href: src,
-                id: `${this.id_prefix}tab_icon`
+                className: `${this.id_prefix} tab_icon`
             }));
         }
     },
 
-    createIcon(src, id, styles={}) {
+    createIcon(src, name='', styles={}) {
         const img = Object.assign(document.createElement('img'), {
             src: src,
-            id: `${this.id_prefix}${id}`,
-            style: ''
+            className: `${this.id_prefix} ${name}`,
+            style: '' // make sure not undefined (somehow this was an issue)
         });
         Object.assign(img.style, {
             gridArea: '1/1',
@@ -84,9 +71,8 @@ const Utils = {
         return img;
     },
 
-    overlayIcon(oldIcon, newIcon, cropLeft='0') {
-        if (document.querySelector(`#${this.id_prefix}${newIcon.id}`)) return; // success
-        if (!oldIcon) return; // failure
+    overlayIcon(oldIcon, newIcon, { cropLeft='0' }={}) {
+        if (!oldIcon) return;
         
         oldIcon.style.gridArea = '1 / 1';
         oldIcon.style.clipPath = `inset(0 0 0 ${cropLeft})`;
@@ -98,14 +84,12 @@ const Utils = {
     },
 
     replaceIcon(oldIcon, newIcon, {matchOldWidth=false, matchOldHeight=false}={}) {
-        if (document.querySelector(`#${newIcon.id}`)) return; // success
-        if (!oldIcon) return; // failure
+        if (!oldIcon) return;
 
         if (matchOldWidth) {
             newIcon.style.maxWidth = `${oldIcon.clientWidth}px`;
             newIcon.style.width = `${oldIcon.clientWidth}px`;
         }
-
         if (matchOldHeight) {
             newIcon.style.maxHeight = `${oldIcon.clientHeight}px`;
             newIcon.style.height = `${oldIcon.clientHeight}px`;
@@ -115,7 +99,7 @@ const Utils = {
         oldIcon.remove();
     },
 
-    filterText(el, oldText, newText, persistent=false) {
+    filterText(el, oldText, newText, { persistent=false }={}) {
         if (!el) return;
 
         const do_replacement = () => {
@@ -150,7 +134,7 @@ const Utils = {
         });
     },
 
-    getBgImageString({image, scale=1, overridePositioning = true}) {
+    getBgImageString(image, { scale=1, overridePositioning = true } = {}) {
         let str = `
             content: '' !important;
             background-image: url('${image}') !important;

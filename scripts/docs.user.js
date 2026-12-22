@@ -10,13 +10,11 @@
 // @require     https://raw.githubusercontent.com/TheGrapeApe22/better-website-logos/refs/heads/main/utils/utils.js
 // ==/UserScript==
 
-// cheese
 const ICON = Assets.CHEESE;
 
 Utils.setTabIcon(ICON);
 
 // fix icon in doc editor page
-
 Utils.applyWhenAvailable('#docs-branding-logo > div > div', oldDiv => {
   Object.assign(oldDiv.parentElement.style, {
     display: 'flex',
@@ -24,18 +22,18 @@ Utils.applyWhenAvailable('#docs-branding-logo > div > div', oldDiv => {
     justifyContent: 'center',
   });
   
-  Utils.replaceIcon(oldDiv, Utils.createIcon(ICON, 'docs_editor_icon', {width: '32px'}));
+  Utils.replaceIcon(oldDiv, Utils.createIcon(ICON, 'docs_editor_icon', { width: '32px' }));
 });
 
 // fix icon in home page
 Utils.applyWhenAvailable('[aria-label="Docs"] > img, [aria-label="Slides"] > img', homeIcon => {
-  Utils.setAttribute(homeIcon, 'src', ICON, true);
+  Utils.setAttribute(homeIcon, 'src', ICON, { persistent: true });
 });
 
 // fix little doc icon on each list item
 Utils.attachStyle(`
   .docs-homescreen-img::before {
-    ${Utils.getBgImageString({image: ICON})}
+    ${Utils.getBgImageString(ICON)}
     width: 20px !important;
     height: 20px !important;
   }

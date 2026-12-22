@@ -18,10 +18,11 @@ const SCHOOLOGY_SUBSTITUTE = 'Goology';
 
 Utils.setTabIcon(ICON);
 
-// top left logo
+// top left icon
 Utils.replaceIcon(
   document.querySelector('a[data-sgy-sitenav="header-logo"] > svg'),
-  Utils.createIcon(ICON, 'schoology_top_left_icon', {width: '32px'})
+  Utils.createIcon(ICON, 'schoology_top_left_icon'),
+  { matchOldHeight: true }
 );
 
 // right of top left logo, if extension enabled
@@ -32,7 +33,7 @@ setGoologyPro();
 // if not extension
 Utils.applyWhenAvailable(
   '[data-sgy-sitenav="custom-header-logo"] > img',
-  el => Utils.replaceIcon(el, Utils.createIcon(GOOLOGY_DARK, 'goology_top_left_logo', {height: '30px'}))
+  el => Utils.replaceIcon(el, Utils.createIcon(GOOLOGY_DARK, 'goology_top_left_logo', { height: '30px' }))
 );
 
 // tab title
@@ -41,7 +42,7 @@ Utils.filterText(document.querySelector('head > title'), 'Schoology', SCHOOLOGY_
 // google signin stuff
 Utils.applyWhenAvailable(
   '#yDmH0d > c-wiz > main > div.zIgDIc > c-wiz > div > img',
-  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'google_signin_icon'), {matchOldWidth: true, matchOldHeight: true})
+  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'google_signin_icon'), { matchOldWidth: true, matchOldHeight: true })
 );
 
 for (const selector of ['#headingSubtext > span > button', 'div.dMNVAe']) {
