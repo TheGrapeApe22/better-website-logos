@@ -78,7 +78,7 @@ Utils.applyWhenAvailable(
   el => Utils.replaceIcon(
     el,
     Utils.createIcon(ICON, 'acorn_ap_classroom', { paddingRight: '1rem' }),
-    { matchOldWidth: true }
+    { matchOldHeight: true }
   ),
   { persistent: true }
 );

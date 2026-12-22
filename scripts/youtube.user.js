@@ -16,6 +16,6 @@ Utils.setTabIcon(ICON);
 
 Utils.applyWhenAvailable(
   `#start #logo svg`,
-  el => Utils.overlayIcon(el, Utils.createIcon(ICON, 'youtube_top_left_icon', {height: '24px'}), '30px'),
+  el => Utils.overlayIcon(el, Utils.createIcon(ICON, 'youtube_top_left_icon', {height: '24px'}), { cropLeft: '30px' }),
   { persistent: true }
 );

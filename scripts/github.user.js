@@ -14,7 +14,7 @@ const ICON = Assets.TUNGSTEN;
 
 Utils.setTabIcon(ICON);
 
-const selector = '[data-component="IconButton"] > svg.octicon.octicon-mark-github';
+const selector = 'svg.octicon.octicon-mark-github';
 
 Utils.applyWhenAvailable(
   selector,

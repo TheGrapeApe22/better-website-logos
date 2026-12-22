@@ -39,7 +39,7 @@ Utils.applyWhenAvailable(
 
 // left bar thing
 Utils.applyWhenAvailable(
-  '[aria-label="Go to Google home"]  > svg',
+  '[aria-label="Go to Google home"] > svg',
   el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'google_home_icon'), { matchOldWidth: true })
 );
 Utils.applyWhenAvailable(
