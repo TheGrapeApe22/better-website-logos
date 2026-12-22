@@ -8,6 +8,7 @@ const Utils = {
         const scan = () => {
             document.querySelectorAll(selector).forEach(el => {
                 if (seen.has(el)) return;
+                if (!el.style.display || el.style.display === 'none') return;
 
                 seen.add(el);
                 seenOnce = true;
@@ -87,14 +88,13 @@ const Utils = {
     replaceIcon(oldIcon, newIcon, {matchOldWidth=false, matchOldHeight=false}={}) {
         if (!oldIcon) return;
 
-        if (matchOldWidth) {
-            newIcon.style.maxWidth = `${oldIcon.clientWidth}px`;
+        newIcon.style.maxWidth = 'none';
+        newIcon.style.maxHeight = 'none';
+        
+        if (matchOldWidth)
             newIcon.style.width = `${oldIcon.clientWidth}px`;
-        }
-        if (matchOldHeight) {
-            newIcon.style.maxHeight = `${oldIcon.clientHeight}px`;
+        if (matchOldHeight)
             newIcon.style.height = `${oldIcon.clientHeight}px`;
-        }
 
         oldIcon.parentElement.prepend(newIcon);
         oldIcon.remove();

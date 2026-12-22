@@ -28,7 +28,7 @@ Utils.setTabIcon(ICON);
 
 // www.collegeboard.org: the three cards
 Utils.attachStyle(
-  `.org-icon::before { ${Utils.getBgImageString({image: ICON, scale: 0.5})} }`,
+  `.org-icon::before { ${Utils.getBgImageString(ICON, { scale: 0.5 })} }`,
   'homepage_cards'
 );
 
@@ -36,24 +36,24 @@ Utils.attachStyle(
 Utils.attachStyle(`
   #okta-sign-in.auth-container h2.okta-form-title::after, #okta-sign-in.auth-container h3.okta-form-title::after { content: '' !important; }
   #okta-sign-in.auth-container h2.okta-form-title::before, #okta-sign-in.auth-container h3.okta-form-title::before {
-    ${Utils.getBgImageString({image: ICON, scale: 0.6, overridePositioning: false})}
+    ${Utils.getBgImageString(ICON, { scale: 0.6, overridePositioning: false })}
   }
 `, 'big_login');
 
 // ap.collegeboard.org: acorn icon
 Utils.attachStyle(
-  `.cbw-widget .cbw-logo.cbw-acorn::before { ${Utils.getBgImageString({image: ICON, scale: 0.7})} }`,
+  `.cbw-widget .cbw-logo.cbw-acorn::before { ${Utils.getBgImageString(ICON, { scale: 0.7 })} }`,
   'ap_acorn'
 );
 // ap.collegeboard.org: the blue AP logo to the right of the acorn
 Utils.attachStyle(`
-  .cbw-widget .cbw-logo.cbw-ap::before { ${Utils.getBgImageString({image: AP_ONLY, scale: 0.9})} }`,
+  .cbw-widget .cbw-logo.cbw-ap::before { ${Utils.getBgImageString(AP_ONLY, { scale: 0.9 })} }`,
   'ap_blue_logo'
 );
 
 // collegeboard logo
 Utils.attachStyle(
-  `.cbw-widget .cbw-logo.cbw-cb::before { ${Utils.getBgImageString({image: COLLEGEBOARD_LOGO, scale: 0.9})} }`,
+  `.cbw-widget .cbw-logo.cbw-cb::before { ${Utils.getBgImageString(COLLEGEBOARD_LOGO, { scale: 0.9 })} }`,
   'all_collegeboard'
 );
 
@@ -75,8 +75,11 @@ Utils.applyWhenAvailable(
 // top left acorn, https://apclassroom.collegeboard.org
 Utils.applyWhenAvailable(
   ':has(> #desc_logo)',
-  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'acorn_ap_classroom', { paddingRight: '1rem' })),
-  { matchOldWidth: true },
+  el => Utils.replaceIcon(
+    el,
+    Utils.createIcon(ICON, 'acorn_ap_classroom', { paddingRight: '1rem' }),
+    { matchOldWidth: true }
+  ),
   { persistent: true }
 );
 
