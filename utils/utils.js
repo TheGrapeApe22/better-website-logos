@@ -91,9 +91,9 @@ const Utils = {
         newIcon.style.maxHeight = 'none';
         
         if (matchOldWidth)
-            newIcon.style.width = `${oldIcon.clientWidth || oldIcon.width?.baseVal?.value || 100}px`;
+            newIcon.style.width = `${oldIcon.clientWidth || oldIcon.width?.baseVal?.value || oldIcon.width || 100}px`;
         if (matchOldHeight)
-            newIcon.style.height = `${oldIcon.clientHeight || oldIcon.height?.baseVal?.value || 100}px`;
+            newIcon.style.height = `${oldIcon.clientHeight || oldIcon.height?.baseVal?.value || oldIcon.height || 100}px`;
 
         oldIcon.parentElement.prepend(newIcon);
         oldIcon.remove();

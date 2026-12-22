@@ -22,8 +22,9 @@ Utils.filterText(document.querySelector('head > title'), 'Google', GOOGLE_SUBSTI
 
 // login stuff
 Utils.applyWhenAvailable(
-  '.a19L2.TrZEUc',
-  el => Utils.replaceIcon(el, Utils.createIcon(ICON, 'google_login_icon'), { matchOldWidth: true, matchOldHeight: true })
+  'main[jscontroller] img',
+  el => Utils.replaceIcon(el, Utils.setAttribute(el, 'src', ICON)),
+  {persistent: true}
 );
 for (const selector of ['.WHUyzc', '[jsname="VdSJob"] > span']) {
   Utils.applyWhenAvailable(
