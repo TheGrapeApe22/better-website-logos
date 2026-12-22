@@ -8,7 +8,7 @@ const Utils = {
         const scan = () => {
             document.querySelectorAll(selector).forEach(el => {
                 if (seen.has(el)) return;
-                if (!el.style.display || el.style.display === 'none') return;
+                // if (!el.style.display || el.style.display === 'none') return;
 
                 seen.add(el);
                 seenOnce = true;
